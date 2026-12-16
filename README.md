@@ -1,8 +1,8 @@
-# video-production-tools
+# video-production-kit
 
-![video-production-tools](assets/banner.jpg)
+![video-production-kit](assets/banner.jpg)
 
-**Take a narrated video from script to finished file with small local tools, and give your yes at the steps that cost money or cannot be undone.**
+**A kit of 7 Claude Code skills that together take a narrated video from script to finished file, with your yes at the steps that cost money or cannot be undone.**
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-7%20skills-582377.svg)
 
@@ -94,17 +94,17 @@ gated-video-production-pipeline sits around the whole flow: it keeps the record 
 ## Install
 
 ```bash
-git clone https://github.com/jenny-gecglr/video-production-tools
+git clone https://github.com/jenny-gecglr/video-production-kit
 mkdir -p ~/.claude/skills
-cp -r video-production-tools/skills/gated-video-production-pipeline ~/.claude/skills/
+cp -r video-production-kit/skills/gated-video-production-pipeline ~/.claude/skills/
 ```
 
-Change the skill name for another one, or copy all of them with `cp -r video-production-tools/skills/* ~/.claude/skills/`. The commands are written for bash; on Windows use Git Bash.
+Change the skill name for another one, or copy all of them with `cp -r video-production-kit/skills/* ~/.claude/skills/`. The commands are written for bash; on Windows use Git Bash.
 
 To try a skill without installing it:
 
 ```bash
-cd video-production-tools/skills/gated-video-production-pipeline
+cd video-production-kit/skills/gated-video-production-pipeline
 python scripts/selftest.py
 ```
 

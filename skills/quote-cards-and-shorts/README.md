@@ -70,8 +70,8 @@ There is no database. The copies in your job folders are the record.
 ## Quick start
 
 ```bash
-git clone https://github.com/jenny-gecglr/video-production-tools
-cd video-production-tools/skills/quote-cards-and-shorts
+git clone https://github.com/jenny-gecglr/video-production-kit
+cd video-production-kit/skills/quote-cards-and-shorts
 python -m pip install Pillow
 python examples/make_sample.py sample
 python scripts/pick_images.py sample/library --used sample/jobs --need 3 --copy-to sample/jobs/day1
@@ -110,9 +110,9 @@ Exit codes: 0 ok, 1 the video failed verification, 2 bad input, 3 not enough unu
 
 ```bash
 # skip the clone if you already have it
-git clone https://github.com/jenny-gecglr/video-production-tools
+git clone https://github.com/jenny-gecglr/video-production-kit
 mkdir -p ~/.claude/skills
-cp -r video-production-tools/skills/quote-cards-and-shorts ~/.claude/skills/
+cp -r video-production-kit/skills/quote-cards-and-shorts ~/.claude/skills/
 ```
 
 Then ask, for example, "make a quote card from my library". [SKILL.md](SKILL.md) makes the assistant stop for your approval of the text, the storyboard and the finished file, and it never posts anything on its own.

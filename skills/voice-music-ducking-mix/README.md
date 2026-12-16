@@ -61,8 +61,8 @@ Music: each track gets an equal share of the running time and repeats inside it.
 ## Quick start
 
 ```bash
-git clone https://github.com/jenny-gecglr/video-production-tools
-cd video-production-tools/skills/voice-music-ducking-mix
+git clone https://github.com/jenny-gecglr/video-production-kit
+cd video-production-kit/skills/voice-music-ducking-mix
 python examples/make_sample.py --out sample
 python scripts/mix.py --voice sample/voice.wav --music sample/music_a.wav sample/music_b.wav --effects sample/cue.json --tail 6 --out sample/mix.m4a
 python scripts/check_mix.py --mix sample/mix.m4a --voice sample/voice.wav --tail 6 --cue sample/cue.json
@@ -118,9 +118,9 @@ Exit codes for both: `0` passed, `1` off target (or ffmpeg failed), `2` bad inpu
 
 ```bash
 # skip the clone if you already have it
-git clone https://github.com/jenny-gecglr/video-production-tools
+git clone https://github.com/jenny-gecglr/video-production-kit
 mkdir -p ~/.claude/skills
-cp -r video-production-tools/skills/voice-music-ducking-mix ~/.claude/skills/
+cp -r video-production-kit/skills/voice-music-ducking-mix ~/.claude/skills/
 ```
 
 Then ask: *"mix my narration with these two tracks"*. See [SKILL.md](SKILL.md).

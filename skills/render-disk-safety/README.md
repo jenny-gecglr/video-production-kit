@@ -74,8 +74,8 @@ flowchart LR
 ## Quick start
 
 ```
-git clone https://github.com/jenny-gecglr/video-production-tools
-cd video-production-tools/skills/render-disk-safety
+git clone https://github.com/jenny-gecglr/video-production-kit
+cd video-production-kit/skills/render-disk-safety
 python scripts/selftest.py
 python scripts/render_disk.py gate --path . --min-gb 40
 ```
@@ -116,9 +116,9 @@ In a script, stop on the gate: `python scripts/render_disk.py gate --min-gb 40 &
 ## Use it as a Claude Code skill
 
 ```bash
-git clone https://github.com/jenny-gecglr/video-production-tools
+git clone https://github.com/jenny-gecglr/video-production-kit
 mkdir -p ~/.claude/skills
-cp -r video-production-tools/skills/render-disk-safety ~/.claude/skills/
+cp -r video-production-kit/skills/render-disk-safety ~/.claude/skills/
 ```
 
 Then ask for something like "check the disk before rendering" or "clean up the render files". [SKILL.md](SKILL.md) makes the agent show the list and ask before it deletes.

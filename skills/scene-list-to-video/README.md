@@ -74,8 +74,8 @@ flowchart LR
 ## Quick start
 
 ```
-git clone https://github.com/jenny-gecglr/video-production-tools
-cd video-production-tools/skills/scene-list-to-video
+git clone https://github.com/jenny-gecglr/video-production-kit
+cd video-production-kit/skills/scene-list-to-video
 python scripts/make_demo.py demo
 python scripts/scene_compiler.py demo/demo.json --out build
 python scripts/scene_compiler.py demo/demo.json --out build --final --approve-final
@@ -137,9 +137,9 @@ Exit codes: `0` done, `1` ffmpeg failed, `2` bad input or missing approval.
 ## Use it as a Claude Code skill
 
 ```bash
-git clone https://github.com/jenny-gecglr/video-production-tools
+git clone https://github.com/jenny-gecglr/video-production-kit
 mkdir -p ~/.claude/skills
-cp -r video-production-tools/skills/scene-list-to-video ~/.claude/skills/
+cp -r video-production-kit/skills/scene-list-to-video ~/.claude/skills/
 ```
 
 Then ask for something like "make a slideshow video from these pictures with a chapter preview first". [SKILL.md](SKILL.md) tells the agent to show previews and to ask before a final render.

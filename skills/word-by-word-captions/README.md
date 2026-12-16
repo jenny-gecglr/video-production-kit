@@ -62,8 +62,8 @@ The rules it follows:
 ## Quick start
 
 ```bash
-git clone https://github.com/jenny-gecglr/video-production-tools
-cd video-production-tools/skills/word-by-word-captions
+git clone https://github.com/jenny-gecglr/video-production-kit
+cd video-production-kit/skills/word-by-word-captions
 python scripts/karaoke_ass.py --words examples/words.json -o captions.ass
 ```
 
@@ -110,9 +110,9 @@ Exit codes: `0` done, `1` ffmpeg failed, `2` bad input or option.
 
 ```bash
 # skip the clone if you already have it
-git clone https://github.com/jenny-gecglr/video-production-tools
+git clone https://github.com/jenny-gecglr/video-production-kit
 mkdir -p ~/.claude/skills
-cp -r video-production-tools/skills/word-by-word-captions ~/.claude/skills/
+cp -r video-production-kit/skills/word-by-word-captions ~/.claude/skills/
 ```
 
 Then ask: *"put word-by-word captions on this video"*. The skill asks you to approve a short test clip before it renders the whole video. See [SKILL.md](SKILL.md).

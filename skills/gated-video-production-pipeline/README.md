@@ -64,8 +64,8 @@ The full table of inputs, outputs, roles and gates is in [SKILL.md](SKILL.md).
 ## Quick start
 
 ```bash
-git clone https://github.com/jenny-gecglr/video-production-tools
-cd video-production-tools/skills/gated-video-production-pipeline
+git clone https://github.com/jenny-gecglr/video-production-kit
+cd video-production-kit/skills/gated-video-production-pipeline
 python scripts/gate_state.py init ep01.json --episode ep01
 python scripts/gate_state.py start ep01.json A1
 python scripts/gate_state.py status ep01.json
@@ -96,9 +96,9 @@ Exit codes: 0 ok, 2 usage or file error, 3 refused by a gate.
 
 ```bash
 # skip the clone if you already have it
-git clone https://github.com/jenny-gecglr/video-production-tools
+git clone https://github.com/jenny-gecglr/video-production-kit
 mkdir -p ~/.claude/skills
-cp -r video-production-tools/skills/gated-video-production-pipeline ~/.claude/skills/
+cp -r video-production-kit/skills/gated-video-production-pipeline ~/.claude/skills/
 ```
 
 Then ask, for example, "start episode 1" or "where are we with episode 1?". [SKILL.md](SKILL.md) holds the order, the gates and the rules for spending, rendering and publishing.

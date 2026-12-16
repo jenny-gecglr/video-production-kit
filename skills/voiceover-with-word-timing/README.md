@@ -79,8 +79,8 @@ flowchart LR
 ## Quick start
 
 ```bash
-git clone https://github.com/jenny-gecglr/video-production-tools
-cd video-production-tools/skills/voiceover-with-word-timing
+git clone https://github.com/jenny-gecglr/video-production-kit
+cd video-production-kit/skills/voiceover-with-word-timing
 python scripts/tts.py examples/script.txt
 ```
 
@@ -142,9 +142,9 @@ python scripts/tts.py your_script.txt --run --max-usd 1.00
 
 ```bash
 # skip the clone if you already have it
-git clone https://github.com/jenny-gecglr/video-production-tools
+git clone https://github.com/jenny-gecglr/video-production-kit
 mkdir -p ~/.claude/skills
-cp -r video-production-tools/skills/voiceover-with-word-timing ~/.claude/skills/
+cp -r video-production-kit/skills/voiceover-with-word-timing ~/.claude/skills/
 ```
 
 Then ask: *"narrate this script"*. The skill shows the price and waits for your yes. See [SKILL.md](SKILL.md).

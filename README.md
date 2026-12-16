@@ -10,9 +10,9 @@
 
 | Skill | What it does | Needs |
 |---|---|---|
-| [gated-video-production-pipeline](skills/gated-video-production-pipeline/) | Records your approval of each step and blocks later steps when the file changes | Python 3 |
+| [gated-video-production-pipeline](skills/gated-video-production-pipeline/) | Lets a step start only after your own approval sentence is in a decision log; the yes for a paid step works once | Python 3 |
 | [voiceover-with-word-timing](skills/voiceover-with-word-timing/) | Narrates a script with word timestamps and shows the price first | Python 3, ffmpeg, an Inworld key for real voice |
-| [voice-music-ducking-mix](skills/voice-music-ducking-mix/) | Mixes voice, music and effects and measures loudness and ducking | Python 3, ffmpeg |
+| [voice-music-ducking-mix](skills/voice-music-ducking-mix/) | Lowers the music under speech using the narration's word timings, leaves the voice alone and measures the result | Python 3, ffmpeg |
 | [scene-list-to-video](skills/scene-list-to-video/) | Renders a video from a JSON list of scenes, re-rendering only what changed | Python 3, ffmpeg |
 | [word-by-word-captions](skills/word-by-word-captions/) | Burns in captions that appear word by word and stay in place | Python 3, ffmpeg with libass |
 | [quote-cards-and-shorts](skills/quote-cards-and-shorts/) | Makes quote cards and short vertical videos from your own pictures | Python 3, Pillow, ffmpeg |
@@ -34,22 +34,17 @@ Four frames of the demo video that scene-list-to-video builds from a JSON list o
 
 ![Four frames of the demo video](skills/scene-list-to-video/examples/demo_frames.png)
 
-gated-video-production-pipeline refusing to go on after an approved file was edited:
+gated-video-production-pipeline asked for the final render in a fresh clone, then given a vague yes and the real one:
 
-```text
-$ python gate_state.py start ep01.json A2
-REFUSED: A2 is blocked: A1 (Episode card) is not approved
-$ python gate_state.py start ep01.json A1
-A1 started
-$ python gate_state.py submit ep01.json A1 --output card.md
-A1 submitted
-$ python gate_state.py approve ep01.json A1 --note "card ok"
-A1 approved
-$ python gate_state.py start ep01.json A2
-A2 started
-$ echo changed >> card.md
-$ python gate_state.py check ep01.json A2
-REFUSED: A2 is blocked: the approved file of A1 changed or is missing; submit and approve A1 again
+```
+$ python scripts/approvals.py can-start render --steps examples/steps.json
+BLOCKED: render cannot start, no yes yet for: topic, research, script, voice, pictures, preview
+$ python scripts/approvals.py approve topic --said "ok looks good" --steps examples/steps.json
+REFUSED: the words do not contain the phrase "topic okay". Nothing recorded.
+$ python scripts/approvals.py approve topic --said "topic okay" --steps examples/steps.json
+RECORDED: yes for topic
+$ python scripts/approvals.py can-start research --steps examples/steps.json
+GO: research may start
 ```
 
 ## Where each one fits

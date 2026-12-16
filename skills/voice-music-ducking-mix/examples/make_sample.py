@@ -1,44 +1,58 @@
 #!/usr/bin/env python3
-"""Make a small test set with ffmpeg: a "voice" (tone bursts with pauses), two
-music beds, a bell and an effect cue. Nothing here is a recording.
-
-  python examples/make_sample.py --out sample
-"""
-import argparse
+"""Build a small synthetic sample: tones stand in for voice, music and an effect."""
 import json
+import math
 import os
-import subprocess
+import struct
 import sys
+import wave
 
-SPEECH = ((0.8, 7.0), (10.0, 17.5), (21.0, 27.0), (27.6, 32.0))   # seconds in which the "voice" talks
+RATE = 48000
+# (start, end) of each pretend word, in seconds
+WORDS = [(0.0, 0.4), (0.5, 0.9), (1.0, 1.6), (2.2, 2.7), (2.8, 3.4),
+         (5.4, 5.9), (6.0, 6.5), (6.6, 7.2), (9.2, 9.7), (9.8, 10.4)]
 
 
-def ffmpeg(args):
-    subprocess.run(["ffmpeg", "-v", "error", "-y"] + args, check=True)
+def tone(path, seconds, freq, amp, gate=None):
+    frames = bytearray()
+    for i in range(int(seconds * RATE)):
+        t = i / RATE
+        level = amp
+        if gate is not None:
+            # 10 ms edges so the pretend words do not click
+            inside = max((min(t - s, e - t) for s, e in gate), default=0)
+            level = amp * max(0.0, min(1.0, inside / 0.01))
+        frames += struct.pack("<h", int(32767 * level * math.sin(2 * math.pi * freq * t)))
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes(bytes(frames))
 
 
-def make(folder, speech=SPEECH, voice_length=34.0):
+def make(folder):
     os.makedirs(folder, exist_ok=True)
-    gate = "+".join("between(t,%g,%g)" % s for s in speech)
-    ffmpeg(["-f", "lavfi", "-i",
-            "aevalsrc='0.22*(%s)*(sin(2*PI*180*t)+0.5*sin(2*PI*360*t))*(0.65+0.35*sin(2*PI*4*t))':d=%g:s=48000"
-            % (gate, voice_length), os.path.join(folder, "voice.wav")])
-    for name, notes, length in (("music_a", (220.0, 277.2, 329.6), 12.0), ("music_b", (196.0, 246.9, 293.7), 9.0)):
-        chord = "+".join("sin(2*PI*%g*t)" % n for n in notes)
-        ffmpeg(["-f", "lavfi", "-i", "aevalsrc='0.1*(%s)':d=%g:s=48000" % (chord, length),
-                "-ac", "2", os.path.join(folder, name + ".wav")])
-    ffmpeg(["-f", "lavfi", "-i", "aevalsrc='0.4*sin(2*PI*1568*t)*exp(-4*t)':d=1.2:s=48000",
-            os.path.join(folder, "bell.wav")])
-    with open(os.path.join(folder, "cue.json"), "w", encoding="utf-8") as f:
-        json.dump([{"t": 8.2, "file": "bell.wav"}, {"t": 33.0, "file": "bell.wav", "db": -17}], f, indent=1)
+    names = ["voice.wav", "chapter1.wav", "chapter2.wav", "chime.wav",
+             "words.json", "plan.txt", "effects.json"]
+    taken = [n for n in names if os.path.exists(os.path.join(folder, n))]
+    if taken:
+        raise SystemExit("refusing to overwrite: %s" % ", ".join(taken))
+    at = lambda n: os.path.join(folder, n)
+    tone(at("voice.wav"), 10.8, 440, 0.4, gate=WORDS)
+    tone(at("chapter1.wav"), 10.0, 220, 0.3)
+    tone(at("chapter2.wav"), 8.0, 330, 0.3)
+    tone(at("chime.wav"), 0.3, 880, 0.3)
+    with open(at("words.json"), "w", encoding="utf-8") as f:
+        json.dump({"words": [{"word": "w%d" % i, "start": s, "end": e}
+                             for i, (s, e) in enumerate(WORDS, 1)]}, f, indent=1)
+    with open(at("plan.txt"), "w", encoding="utf-8") as f:
+        f.write("# start_seconds | music_file\n0 | chapter1.wav\n8.2 | chapter2.wav\n")
+    with open(at("effects.json"), "w", encoding="utf-8") as f:
+        json.dump([{"at": 4.2, "file": "chime.wav", "db": -6}], f)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="Generate sample audio for mix.py")
-    ap.add_argument("--out", default="sample")
-    args = ap.parse_args()
-    try:
-        make(args.out)
-    except (OSError, subprocess.CalledProcessError) as e:
-        sys.exit("ERROR: ffmpeg is needed: %s" % e)
-    print("sample files written to %s" % args.out)
+    target = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "sample")
+    make(target)
+    print("sample files created")

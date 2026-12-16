@@ -1,0 +1,12 @@
+{
+  "steps": [
+    {"id": "topic", "title": "Pick the topic", "phrase": "topic okay"},
+    {"id": "research", "title": "Research and sources", "phrase": "research okay"},
+    {"id": "script", "title": "Narration script", "phrase": "script okay"},
+    {"id": "voice", "title": "Generate the voice", "phrase": "make the voice", "spends": true},
+    {"id": "pictures", "title": "Generate the pictures", "phrase": "make the pictures", "spends": true},
+    {"id": "preview", "title": "Edit preview", "phrase": "preview okay"},
+    {"id": "render", "title": "Final render", "phrase": "final render", "spends": true},
+    {"id": "upload", "title": "Upload", "phrase": "upload it", "spends": true}
+  ]
+}

@@ -256,14 +256,14 @@ def build_bed(sections, offset, total, xfade, tail_fade, out, warnings):
 
 def mix(a):
     warnings = []
-    ext = os.path.splitext(a.out)[1].lower()
+    ext = os.path.splitext(a.output)[1].lower()
     if ext not in (".wav", ".flac"):
-        raise MixError("--out must end in .wav or .flac")
-    if os.path.exists(a.out):
-        raise MixError("output already exists, choose a new name: %s" % os.path.basename(a.out))
-    if not os.path.isdir(os.path.dirname(os.path.abspath(a.out))):
+        raise MixError("--output must end in .wav or .flac")
+    if os.path.exists(a.output):
+        raise MixError("output already exists, choose a new name: %s" % os.path.basename(a.output))
+    if not os.path.isdir(os.path.dirname(os.path.abspath(a.output))):
         raise MixError("the output folder does not exist")
-    for name in ("pause", "ramp", "crossfade", "tail", "lead"):
+    for name in ("pause", "ramp", "crossfade", "tail", "music_intro"):
         if not 0 <= getattr(a, name) < float("inf"):
             raise MixError("--%s cannot be negative" % name)
     if a.ramp <= 0:
@@ -273,12 +273,12 @@ def mix(a):
 
     words = load_words(a.words)
     sections = load_plan(a.plan)
-    effects = load_effects(a.effects)
-    voice_len, voice_ch = probe(a.voice)
+    effects = load_effects(a.effect_cues)
+    voice_len, voice_ch = probe(a.narration)
     if words[-1][1] > voice_len + 0.1:
         warnings.append("word timings run past the end of the voice file; check they match")
 
-    offset = max(0.0, a.lead - words[0][0])
+    offset = max(0.0, a.music_intro - words[0][0])
     total = max(voice_len, words[-1][1] + a.tail) + offset
     intervals = speech_intervals([(s + offset, e + offset) for s, e in words], a.pause)
     pauses = pause_windows(intervals, total, a.ramp)
@@ -302,7 +302,7 @@ def mix(a):
                 "[b][g]amultiply[out]" % (to_stereo(1), frames),
                 "-map", "[out]", "-c:a", "pcm_f32le", ducked])
 
-        args = ["-i", a.voice, "-i", ducked]
+        args = ["-i", a.narration, "-i", ducked]
         chain = to_stereo(voice_ch)
         if offset:
             chain += ",adelay=%dS:all=1" % int(round(offset * RATE))
@@ -331,7 +331,7 @@ def mix(a):
         level, peak = loudness(mixed)
         if level <= -69.0 or peak == float("-inf"):
             raise MixError("the mix is silent; check the input files")
-        wanted = a.target - level
+        wanted = a.loudness - level
         gain = min(wanted, PEAK_CEILING - 0.05 - peak)
         if gain < wanted - 0.01:
             warnings.append("gain held back by %.1f dB to keep the peak at or under %.0f dB; "
@@ -339,13 +339,13 @@ def mix(a):
 
         codec = ["-c:a", "pcm_s24le"] if ext == ".wav" else ["-c:a", "flac", "-sample_fmt", "s32"]
         ffmpeg(["-n", "-i", mixed, "-af", "volume=%.4fdB" % gain, "-ar", str(RATE)]
-               + codec + [a.out])
+               + codec + [a.output])
 
-    out_level, out_peak = loudness(a.out)
+    out_level, out_peak = loudness(a.output)
     if duck is None:
         warnings.append("music level difference could not be measured (silent music)")
-    print("written:      %s (%.2f s)" % (os.path.basename(a.out), total))
-    print("loudness:     %.1f LUFS (target %.1f)" % (out_level, a.target))
+    print("written:      %s (%.2f s)" % (os.path.basename(a.output), total))
+    print("loudness:     %.1f LUFS (target %.1f)" % (out_level, a.loudness))
     print("true peak:    %.1f dB" % out_peak)
     print("applied:      one constant gain of %+.2f dB on the whole mix" % gain)
     print("music:        %s" % ("not measured" if duck is None else
@@ -361,18 +361,18 @@ def mix(a):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Mix narration, music and effects from word timings.")
-    p.add_argument("--voice", required=True, help="narration audio file")
+    p.add_argument("--narration", required=True, help="narration audio file")
     p.add_argument("--words", required=True, help="JSON word timings")
     p.add_argument("--plan", required=True, help="text file: start_seconds | music_file")
-    p.add_argument("--effects", help="JSON list of {at, file, db}")
-    p.add_argument("--out", required=True, help="new .wav or .flac file")
+    p.add_argument("--effect-cues", help="JSON list of {at, file, db}")
+    p.add_argument("--output", required=True, help="new .wav or .flac file")
     p.add_argument("--pause", type=float, default=1.2, help="gap that lets the music rise (s)")
-    p.add_argument("--target", type=float, default=-14.0, help="loudness target (LUFS)")
+    p.add_argument("--loudness", type=float, default=-14.0, help="loudness target (LUFS)")
     p.add_argument("--under-db", type=float, default=-22.0, help="music gain under speech")
     p.add_argument("--pause-db", type=float, default=-10.0, help="music gain in pauses")
     p.add_argument("--ramp", type=float, default=0.35, help="ramp length (s)")
     p.add_argument("--crossfade", type=float, default=1.0, help="crossfade between tracks (s)")
-    p.add_argument("--lead", type=float, default=0.5, help="music alone before the first word (s)")
+    p.add_argument("--music-intro", type=float, default=0.5, help="music alone before the first word (s)")
     p.add_argument("--tail", type=float, default=1.5, help="least time kept after the last word (s)")
     a = p.parse_args(argv)
     try:

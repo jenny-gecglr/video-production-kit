@@ -10,7 +10,7 @@ The demo builds its own files. Tones stand in for the voice, two music tracks an
 
 ```
 python examples/make_sample.py examples/sample
-python scripts/mix.py --voice examples/sample/voice.wav --words examples/sample/words.json --plan examples/sample/plan.txt --effects examples/sample/effects.json --out examples/sample/mix.wav
+python scripts/mix.py --narration examples/sample/voice.wav --words examples/sample/words.json --plan examples/sample/plan.txt --effect-cues examples/sample/effects.json --output examples/sample/mix.wav
 ```
 
 ```
@@ -53,7 +53,7 @@ flowchart TD
 - **Music level.** `--under-db` while words are spoken, `--pause-db` in the lead-in, in gaps of at least `--pause` seconds and after the last word. Ramps are raised cosine curves that finish before the next word starts.
 - **Lead-in.** The music plays alone for at least 0.5 s before the first word. The voice is delayed if its file starts sooner.
 - **Voice.** No EQ, compressor or noise filter. It is converted to 48 kHz stereo (mono is copied to both sides) and receives the same constant gain as everything else.
-- **Loudness.** The finished mix is measured with ffmpeg `ebur128`, then one gain moves it towards `--target`. If that would push the true peak above -1 dB, the gain is reduced and the report says so. `loudnorm` is not used.
+- **Loudness.** The finished mix is measured with ffmpeg `ebur128`, then one gain moves it towards `--loudness`. If that would push the true peak above -1 dB, the gain is reduced and the report says so. `loudnorm` is not used.
 - **The measured difference.** The script reads the music bed back before and after the volume curve and compares the two under speech and in pauses.
 
 ## Quick start
@@ -63,7 +63,7 @@ git clone https://github.com/jenny-gecglr/video-production-kit
 cd video-production-kit/skills/voice-music-ducking-mix
 python scripts/selftest.py
 python examples/make_sample.py examples/sample
-python scripts/mix.py --voice examples/sample/voice.wav --words examples/sample/words.json --plan examples/sample/plan.txt --effects examples/sample/effects.json --out examples/sample/mix.wav
+python scripts/mix.py --narration examples/sample/voice.wav --words examples/sample/words.json --plan examples/sample/plan.txt --effect-cues examples/sample/effects.json --output examples/sample/mix.wav
 ```
 
 The plan file looks like this:
@@ -80,18 +80,18 @@ Word timings can be `[{"w": "Hello", "s": 0.0, "e": 0.4}]` or `{"words": [{"word
 
 | Option | Meaning | Default |
 |---|---|---|
-| `--voice FILE` | Narration | required |
+| `--narration FILE` | Narration | required |
 | `--words FILE` | JSON word timings | required |
 | `--plan FILE` | `start_seconds \| music_file` per section | required |
-| `--effects FILE` | JSON list of sound effects | none |
-| `--out FILE` | New `.wav` or `.flac` file | required |
+| `--effect-cues FILE` | JSON list of sound effects | none |
+| `--output FILE` | New `.wav` or `.flac` file | required |
 | `--pause` | Gap that lets the music rise, seconds | 1.2 |
-| `--target` | Loudness target, LUFS | -14 |
+| `--loudness` | Loudness target, LUFS | -14 |
 | `--under-db` | Music gain under speech, dB | -22 |
 | `--pause-db` | Music gain in pauses, dB | -10 |
 | `--ramp` | Ramp length, seconds | 0.35 |
 | `--crossfade` | Crossfade between tracks, seconds | 1.0 |
-| `--lead` | Music alone before the first word, seconds | 0.5 |
+| `--music-intro` | Music alone before the first word, seconds | 0.5 |
 | `--tail` | Least time kept after the last word, seconds | 1.5 |
 
 Exit codes: 0 written, 1 written with warnings, 2 error and nothing written.
@@ -164,3 +164,14 @@ It loops and the report warns you. The loop point is not smoothed.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Music and effects from Google Flow Studio (Flow Music)
+
+Music and sound effects are made in Google Flow Studio (Flow Music) from a written prompt, then mixed here.
+
+1. **Write the prompts** with `examples/flow-music-prompts.md`: one music prompt per section of the video, and one short prompt per effect (one sound, no music, a length in seconds).
+2. **The user generates** each one in Flow Music, listens, and downloads the file. The result cannot be judged by numbers, so the user picks by ear.
+3. **Approval gate: rights.** The user reads Flow's current terms and confirms the files may be used in this publication.
+4. **Name and place:** `music-1.mp3`, `music-2.mp3` in play order, effects as `bell.wav` and so on, with an effect cue file listing where each one goes.
+5. Go on with step 3 of the steps above (Mix).
+

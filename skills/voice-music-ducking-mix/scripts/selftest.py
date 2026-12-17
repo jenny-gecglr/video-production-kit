@@ -67,9 +67,9 @@ def main():
         make_sample.make(tmp)
         sources = [p(n) for n in os.listdir(tmp)]
         before = {s: digest(s) for s in sources}
-        base = ["--voice", p("voice.wav"), "--words", p("words.json"), "--plan", p("plan.txt")]
+        base = ["--narration", p("voice.wav"), "--words", p("words.json"), "--plan", p("plan.txt")]
 
-        code, text = call(base + ["--effects", p("effects.json"), "--out", p("mix.wav")])
+        code, text = call(base + ["--effect-cues", p("effects.json"), "--output", p("mix.wav")])
         check("mix is written without warnings", code == 0 and os.path.isfile(p("mix.wav")), text if code else "")
         x, voice = decode(p("mix.wav")), decode(p("voice.wav"))
         off = 0.5
@@ -98,7 +98,7 @@ def main():
         level, peak = mix.loudness(p("mix.wav"))
         check("peak stays at or under -1 dB", peak <= -1.0, "%.1f dB" % peak)
         check("loudness reaches the target", abs(level + 14) < 0.3, "%.1f LUFS" % level)
-        code, text = call(base + ["--out", p("loud.flac"), "--target", "0"])
+        code, text = call(base + ["--output", p("loud.flac"), "--loudness", "0"])
         check("an unreachable target is limited and reported",
               code == 1 and "held back" in text and mix.loudness(p("loud.flac"))[1] <= -1.0)
 
@@ -112,14 +112,14 @@ def main():
               mix.load_words(p("flat.json")) == mix.load_words(p("words.json")))
 
         kept = digest(p("mix.wav"))
-        code, _ = call(base + ["--out", p("mix.wav")])
+        code, _ = call(base + ["--output", p("mix.wav")])
         check("existing output is refused", code == 2 and digest(p("mix.wav")) == kept)
-        code, _ = call(base + ["--out", p("voice.wav")])
+        code, _ = call(base + ["--output", p("voice.wav")])
         check("a source file is never used as output", code == 2)
 
         with open(p("bad.txt"), "w", encoding="utf-8") as f:
             f.write("0 | missing.wav\n")
-        code, _ = call(base[:4] + ["--plan", p("bad.txt"), "--out", p("none.wav")])
+        code, _ = call(base[:4] + ["--plan", p("bad.txt"), "--output", p("none.wav")])
         check("missing music is an input error", code == 2 and not os.path.exists(p("none.wav")))
 
         check("source files are unchanged", all(digest(s) == h for s, h in before.items()))

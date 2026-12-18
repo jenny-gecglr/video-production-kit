@@ -11,8 +11,8 @@
 | Skill | What it does | Needs |
 |---|---|---|
 | [gated-video-production-pipeline](skills/gated-video-production-pipeline/) | Lets a step start only after your own approval sentence is in a decision log; the yes for a paid step works once | Python 3 |
-| [voiceover-with-word-timing](skills/voiceover-with-word-timing/) | Narrates a script with word timestamps and shows the price first | Python 3, ffmpeg, an Inworld key, or Google AI Studio by hand |
-| [voice-music-ducking-mix](skills/voice-music-ducking-mix/) | Lowers the music under speech using the narration's word timings, leaves the voice alone and measures the result | Python 3, ffmpeg; music and effects from Google Flow Studio (Flow Music) |
+| [voiceover-with-word-timing](skills/voiceover-with-word-timing/) | Narrates a script with word timestamps and shows the price first | Python 3, ffmpeg, an Inworld key for real voice |
+| [voice-music-ducking-mix](skills/voice-music-ducking-mix/) | Lowers the music under speech using the narration's word timings, leaves the voice alone and measures the result | Python 3, ffmpeg |
 | [scene-list-to-video](skills/scene-list-to-video/) | Renders a video from a JSON list of scenes, re-rendering only what changed | Python 3, ffmpeg |
 | [word-by-word-captions](skills/word-by-word-captions/) | Burns in captions that appear word by word and stay in place | Python 3, ffmpeg with libass |
 | [quote-cards-and-shorts](skills/quote-cards-and-shorts/) | Makes quote cards and short vertical videos from your own pictures | Python 3, Pillow, ffmpeg |

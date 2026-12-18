@@ -19,7 +19,7 @@ loudness:     -14.0 LUFS (target -14.0)
 true peak:    -10.2 dB
 applied:      one constant gain of -2.70 dB on the whole mix
 music:        12.0 dB quieter under speech than in pauses (measured)
-speech:       3 block(s); music rises in gaps of 1.20 s or more
+speech:       3 block(s); music rises in gaps of 1.50 s or more
 voice offset: 0.50 s
 warnings:     none
 ```
@@ -74,7 +74,7 @@ The plan file looks like this:
 8.2 | chapter2.wav
 ```
 
-Word timings can be `[{"w": "Hello", "s": 0.0, "e": 0.4}]` or `{"words": [{"word": "Hello", "start": 0.0, "end": 0.4}]}`. Effects are `[{"at": 4.2, "file": "chime.wav", "db": -6}]`. All times use the clock of the narration file.
+Word timings are `[{"word": "Hello", "start": 0.0, "end": 0.4}]` (seconds), optionally wrapped as `{"words": [...]}`; other key names are refused with a message. Effects are `[{"at": 4.2, "file": "chime.wav", "db": -6}]`. All times use the clock of the narration file.
 
 ## Options
 
@@ -85,7 +85,7 @@ Word timings can be `[{"w": "Hello", "s": 0.0, "e": 0.4}]` or `{"words": [{"word
 | `--plan FILE` | `start_seconds \| music_file` per section | required |
 | `--effect-cues FILE` | JSON list of sound effects | none |
 | `--output FILE` | New `.wav` or `.flac` file | required |
-| `--pause` | Gap that lets the music rise, seconds | 1.2 |
+| `--pause` | Gap that lets the music rise, seconds | 1.5 |
 | `--loudness` | Loudness target, LUFS | -14 |
 | `--under-db` | Music gain under speech, dB | -22 |
 | `--pause-db` | Music gain in pauses, dB | -10 |

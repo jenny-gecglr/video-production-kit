@@ -84,8 +84,10 @@ def load_words(path):
     for i, item in enumerate(data):
         if not isinstance(item, dict):
             raise MixError("word %d is not an object" % (i + 1))
-        start = number(item.get("s", item.get("start")), "start of word %d" % (i + 1))
-        end = number(item.get("e", item.get("end")), "end of word %d" % (i + 1))
+        if "start" not in item or "end" not in item:
+            raise MixError('word %d needs the keys "word", "start" and "end" (seconds): %r' % (i + 1, item))
+        start = number(item["start"], "start of word %d" % (i + 1))
+        end = number(item["end"], "end of word %d" % (i + 1))
         if start < 0 or end < start:
             raise MixError("word %d has impossible times" % (i + 1))
         words.append((start, end))
@@ -366,7 +368,7 @@ def main(argv=None):
     p.add_argument("--plan", required=True, help="text file: start_seconds | music_file")
     p.add_argument("--effect-cues", help="JSON list of {at, file, db}")
     p.add_argument("--output", required=True, help="new .wav or .flac file")
-    p.add_argument("--pause", type=float, default=1.2, help="gap that lets the music rise (s)")
+    p.add_argument("--pause", type=float, default=1.5, help="gap that lets the music rise (s)")
     p.add_argument("--loudness", type=float, default=-14.0, help="loudness target (LUFS)")
     p.add_argument("--under-db", type=float, default=-22.0, help="music gain under speech")
     p.add_argument("--pause-db", type=float, default=-10.0, help="music gain in pauses")

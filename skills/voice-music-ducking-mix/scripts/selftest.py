@@ -107,9 +107,17 @@ def main():
         check("gain curve has smooth ramps", step < 0.002, "largest step %.5f" % step)
 
         with open(p("flat.json"), "w", encoding="utf-8") as f:
-            json.dump([{"w": "a", "s": s, "e": e} for s, e in make_sample.WORDS], f)
-        check("both word formats read the same",
+            json.dump([{"word": "a", "start": s, "end": e} for s, e in make_sample.WORDS], f)
+        check("a flat list and the words wrapper read the same",
               mix.load_words(p("flat.json")) == mix.load_words(p("words.json")))
+        with open(p("old.json"), "w", encoding="utf-8") as f:
+            json.dump([{"w": "a", "s": 0.0, "e": 0.4}], f)
+        try:
+            mix.load_words(p("old.json"))
+            old_msg = ""
+        except mix.MixError as exc:
+            old_msg = str(exc)
+        check("old w/s/e keys are refused naming word/start/end", all(k in old_msg for k in ("word", "start", "end")), old_msg)
 
         kept = digest(p("mix.wav"))
         code, _ = call(base + ["--output", p("mix.wav")])

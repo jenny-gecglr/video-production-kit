@@ -20,7 +20,7 @@ Then run `python scripts/selftest.py`. The last line must start with `SELFTEST O
 ## Inputs
 
 - Narration audio file.
-- Word timings as JSON, on the clock of the narration file: `[{"w": "Hello", "s": 0.0, "e": 0.4}]` or `{"words": [{"word": "Hello", "start": 0.0, "end": 0.4}]}`.
+- Word timings as JSON, on the clock of the narration file: `[{"word": "Hello", "start": 0.0, "end": 0.4}]` (seconds), optionally wrapped as `{"words": [...]}`; other key names are refused.
 - Plan file, one line per section: `start_seconds | music_file`. Lines starting with `#` are comments. Times use the narration clock. The first track also covers the lead-in. File paths are relative to the plan file.
 - Optional effects JSON: `[{"at": 4.2, "file": "chime.wav", "db": -6}]`. File paths are relative to the effects file.
 

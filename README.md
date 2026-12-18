@@ -2,9 +2,9 @@
 
 ![video-production-kit](assets/banner.jpg)
 
-**A kit of 7 Claude Code skills that together take a narrated video from script to finished file, with your yes at the steps that cost money or cannot be undone.**
+**A kit of 6 Claude Code skills that together take a narrated video from script to finished file, with your yes at the steps that cost money or cannot be undone.**
 
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-7%20skills-582377.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-6%20skills-582377.svg)
 
 ## The skills
 
@@ -12,7 +12,6 @@
 |---|---|---|
 | [gated-video-production-pipeline](skills/gated-video-production-pipeline/) | Lets a step start only after your own approval sentence is in a decision log; the yes for a paid step works once | Python 3 |
 | [voiceover-with-word-timing](skills/voiceover-with-word-timing/) | Narrates a script with word timestamps and shows the price first | Python 3, ffmpeg, an Inworld key for real voice |
-| [voice-music-ducking-mix](skills/voice-music-ducking-mix/) | Lowers the music under speech using the narration's word timings, leaves the voice alone and measures the result | Python 3, ffmpeg |
 | [scene-list-to-video](skills/scene-list-to-video/) | Renders a video from a JSON list of scenes, re-rendering only what changed | Python 3, ffmpeg |
 | [word-by-word-captions](skills/word-by-word-captions/) | Burns in captions that appear word by word and stay in place | Python 3, ffmpeg with libass |
 | [quote-cards-and-shorts](skills/quote-cards-and-shorts/) | Makes quote cards and short vertical videos from your own pictures | Python 3, Pillow, ffmpeg |
@@ -56,12 +55,10 @@ Each skill works on its own. You do not need the others to use one.
 flowchart LR
     S["Your script"] --> A{"You approve"}
     A --> T["voiceover-with-word-timing"]
-    T --> X["voice-music-ducking-mix"]
     T --> K["word-by-word-captions"]
     I["Pictures and clips"] --> F["scene-list-to-video"]
     I --> Q["quote-cards-and-shorts"]
     F --> B["Put picture, sound and captions together"]
-    X --> B
     K --> B
     B --> V{"You watch it"}
     V --> D["render-disk-safety"]
@@ -69,7 +66,7 @@ flowchart LR
     Q --> R["Card or short video"]
     class S,I,B cBase
     class A,V cGate
-    class T,X,K,F,Q,D cTool
+    class T,K,F,Q,D cTool
     class O,R cOut
     classDef cBase fill:#1F3026,stroke:#8F8E66,color:#C7B3A3,stroke-width:1.5px
     classDef cGate fill:#582377,stroke:#A3787B,color:#E6D9CC,stroke-width:1.5px

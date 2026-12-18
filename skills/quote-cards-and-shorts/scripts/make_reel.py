@@ -205,12 +205,12 @@ def scene_clip(index, scene, plan, work, zoom):
     if scene["video"]:
         inputs = ["-stream_loop", "-1", "-i", scene["video"]]
         if scene["fit"] == "blur":
-            graph = ("[0:v]fps={f},split[a][b];[a]scale={w}:{h}:force_original_aspect_ratio=increase,"
+            graph = ("[0:v]fps={f},split[a][b];[a]scale=w={w}:h={h}:force_original_aspect_ratio=increase,"
                      "crop={w}:{h},gblur=sigma=40,lutyuv=y=val*0.35[back];"
-                     "[b]scale={w}:{h}:force_original_aspect_ratio=decrease[front];"
+                     "[b]scale=w={w}:h={h}:force_original_aspect_ratio=decrease[front];"
                      "[back][front]overlay=(W-w)/2:(H-h)/2[base]")
         else:
-            graph = ("[0:v]fps={f},scale={w}:{h}:force_original_aspect_ratio=increase,"
+            graph = ("[0:v]fps={f},scale=w={w}:h={h}:force_original_aspect_ratio=increase,"
                      "crop={w}:{h}:(iw-{w})*{x}:(ih-{h})*{x}[base]")
     else:
         still = "still_%02d.png" % index
@@ -243,7 +243,7 @@ def total_seconds(plan):
     return sum(round(s["seconds"] * FPS) for s in plan["scenes"]) / FPS
 
 
-def assemble(plan, work, zoom=0.06):
+def assemble(plan, work, zoom=0.06, music_gain=-18.0):
     """Return the path of the finished video inside `work`."""
     need_tool("ffmpeg")
     clips = [scene_clip(i, s, plan, work, zoom) for i, s in enumerate(plan["scenes"], 1)]
@@ -256,17 +256,17 @@ def assemble(plan, work, zoom=0.06):
     graph = None
     if plan["voice"] and plan["music"]:
         args += ["-i", plan["voice"], "-stream_loop", "-1", "-i", plan["music"]]
-        graph = ("[1:a]loudnorm=I=-16:TP=-2.0:LRA=7,apad,atrim=0:{t}[s];"
-                 "[2:a]atrim=0:{t},loudnorm=I=-32:TP=-6:LRA=11,{m}[m];"
+        graph = ("[1:a]apad,atrim=0:{t}[s];"
+                 "[2:a]atrim=0:{t},volume={g}dB,{m}[m];"
                  "[s][m]amix=inputs=2:duration=first:normalize=0,aresample=44100[a]")
     elif plan["voice"]:
         args += ["-i", plan["voice"]]
-        graph = "[1:a]loudnorm=I=-16:TP=-2.0:LRA=7,apad,atrim=0:{t},aresample=44100[a]"
+        graph = "[1:a]apad,atrim=0:{t},aresample=44100[a]"
     elif plan["music"]:
         args += ["-stream_loop", "-1", "-i", plan["music"]]
-        graph = "[1:a]atrim=0:{t},loudnorm=I=-16:TP=-2.0:LRA=11,{m},aresample=44100[a]"
+        graph = "[1:a]atrim=0:{t},volume={g}dB,{m},aresample=44100[a]"
     if graph:
-        args += ["-filter_complex", graph.format(t=round(total, 3), m=music_fade), "-map", "0:v", "-map", "[a]",
+        args += ["-filter_complex", graph.format(t=round(total, 3), m=music_fade, g=music_gain), "-map", "0:v", "-map", "[a]",
                  "-c:a", "aac", "-b:a", "160k", "-ac", "2"]
     ffmpeg(args + ["-c:v", "copy", "-t", str(round(total, 3)), "-movflags", "+faststart", "final.mp4"], work)
     return os.path.join(work, "final.mp4")
@@ -312,12 +312,16 @@ def main(argv=None):
     parser.add_argument("--size", default="1080x1920")
     parser.add_argument("--font", help="TrueType font file")
     parser.add_argument("--zoom", type=float, default=0.06, help="slow zoom on still images, 0 to switch off")
+    parser.add_argument("--music-gain", type=float, default=-18.0,
+                        help="music level in dB, relative to the file's own level (default -18, 0 = unchanged)")
     parser.add_argument("--max-seconds", type=float, default=90)
     parser.add_argument("--max-mb", type=float, default=10, help="size limit checked at the end, 0 for none")
     args = parser.parse_args(argv)
     try:
         if not 0 <= args.zoom <= 0.5:
             raise KitError("--zoom must be between 0 and 0.5")
+        if not -60 <= args.music_gain <= 6:
+            raise KitError("--music-gain must be between -60 and 6 dB")
         if args.out and not args.out.lower().endswith(".mp4"):
             raise KitError("--out must end in .mp4")
         plan = load_plan(args.storyboard, kitlib.parse_size(args.size), args.font, args.max_seconds)
@@ -327,7 +331,7 @@ def main(argv=None):
         if not args.out:
             return 0
         with tempfile.TemporaryDirectory(prefix="reel_") as work:
-            built = assemble(plan, work, args.zoom)
+            built = assemble(plan, work, args.zoom, args.music_gain)
             with open(built, "rb") as handle:
                 written = kitlib.write_new(args.out, handle.read())
         facts, problems = verify(written, plan["size"], total_seconds(plan), args.max_mb)

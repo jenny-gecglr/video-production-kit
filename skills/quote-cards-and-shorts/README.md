@@ -80,7 +80,7 @@ python scripts/make_reel.py sample/storyboard.json --sheet sample/sheet.jpg
 python scripts/make_reel.py sample/storyboard.json --out sample/reel.mp4
 ```
 
-The last command needs FFmpeg. To add sound, put `"voice": "voice.mp3"` or `"music": "music.mp3"` in the storyboard. Voice is levelled to -16 LUFS; music under a voice to -32 LUFS with a fade in and out.
+The last command needs FFmpeg. To add sound, put `"voice": "voice.mp3"` or `"music": "music.mp3"` in the storyboard. Voice plays at its own level, with no level change. Music is mixed under it at a fixed gain set with `--music-gain` (dB, default -18) and fades in and out; it is looped or cut to the video length.
 
 ## Options
 
@@ -102,6 +102,7 @@ The last command needs FFmpeg. To add sound, put `"voice": "voice.mp3"` or `"mus
 | | `--size` | `1080x1920` | Frame |
 | | `--zoom` | 0.06 | Slow zoom on still pictures |
 | | `--max-seconds` | 90 | Refuse longer storyboards |
+| | `--music-gain` | -18 | Music level in dB under a voice (or alone); the voice is never changed |
 | | `--max-mb` | 10 | Fail verification above this size, 0 for none |
 
 Exit codes: 0 ok, 1 the video failed verification, 2 bad input, 3 not enough unused images.
@@ -177,7 +178,7 @@ The author once hit a 10 MB upload limit on a social platform. Limits differ and
 - A video clip shows as a grey box on the contact sheet.
 - A clip shorter than its scene loops.
 - No word-by-word captions, no crossfades, no subtitle timing from a voiceover.
-- Loudness is set in one pass, so it lands near the target, not exactly on it.
+- Sound levels are not analysed or normalised: the voice keeps its own level and the music gain is one fixed number, so check the mix by ear.
 
 ## License
 

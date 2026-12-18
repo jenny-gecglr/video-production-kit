@@ -182,6 +182,16 @@ def video_cases(tmp):
         print(text)
     case("video is built and verified", code == 0 and "VERIFY OK" in text)
     case("video is H.264 High, yuv420p, 5 s with audio", "h264 High, yuv420p, 360x640, 5.00 s, audio aac" in text)
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=duration",
+                            "-of", "csv=p=0", out], capture_output=True, text=True).stdout.split()
+    case("voice + music: one audio stream, 5 s long", len(probe) == 1 and abs(float(probe[0]) - 5.0) < 0.2)
+    voice_only = board(tmp, dict(data, music=None), "voice_only.json")
+    music_only = board(tmp, dict(data, voice=None), "music_only.json")
+    for label, sb in (("voice only", voice_only), ("music only", music_only)):
+        o = os.path.join(tmp, label.replace(" ", "_") + ".mp4")
+        c, t = run(make_reel, sb, "--out", o, "--size", "360x640", "--music-gain", "-12")
+        case(label + " reel has audio", c == 0 and "audio aac" in t)
+    case("bad music gain refused", says(make_reel, [path, "--music-gain", "20"], 2, "--music-gain"))
     first = read(out)
     run(make_reel, path, "--out", out, "--size", "360x640")
     case("video is not overwritten", read(out) == first and os.path.isfile(os.path.join(tmp, "reel_v2.mp4")))

@@ -193,7 +193,7 @@ It paints its own pictures in a temporary folder, feeds the validator broken mov
 - This is a compact rewrite of a private editing script.
 - Transitions re-encode the clips they join, and very long transition chains are joined in stages, which re-encodes some frames twice.
 - With `auto` transitions, adding or removing a scene can change later transition choices and re-render those scenes.
-- One sound track only: no music ducking, effects or loudness control.
+- One sound track only, with no mixing.
 - No subtitles, shapes, particles or masks. Text is plain `drawtext`.
 - Custom transitions are computed pixel by pixel and are slower than the built-in ones.
 

@@ -12,6 +12,8 @@ A narrated video made with AI tools has a few steps where one mistake is expensi
 
 **Needs:** Python 3 and ffmpeg for most skills. What each skill needs is in the table below.
 
+**Tested with:** Python 3.12 and ffmpeg on Windows 11.
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-6%20skills-582377.svg)
 
 ## The skills
@@ -41,7 +43,7 @@ python skills/word-by-word-captions/scripts/karaoke_ass.py --words skills/word-b
 OK: 20 words, 3 sentences, 1920x1080 -> captions.ass
 ```
 
-Every skill also has a self test that needs no account and spends nothing:
+Every skill also has a self test that needs no account and spends nothing; the narration test removes the API key and answers from a local stand-in server:
 
 ```bash
 cd skills/gated-video-production-pipeline
@@ -167,6 +169,7 @@ gated-video-production-pipeline sits around the whole flow: it keeps the record 
 
 - The tools do not call each other. You, or your assistant, pass the files from one step to the next.
 - Nothing here posts to a video or social platform.
+- Real narration needs a paid Inworld key, and burning captions into a video with word-by-word-captions needs an ffmpeg build with libass.
 
 ## License
 

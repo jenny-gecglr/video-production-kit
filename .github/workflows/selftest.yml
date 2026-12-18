@@ -1,0 +1,42 @@
+name: selftest
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: python -m pip install Pillow
+      - name: Install ffmpeg (with libass) and a fallback font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          ffmpeg -hide_banner -filters | grep -w ass
+      - name: Self test, gated-video-production-pipeline
+        working-directory: skills/gated-video-production-pipeline
+        run: python -X utf8 scripts/selftest.py
+      - name: Self test, quote-cards-and-shorts
+        working-directory: skills/quote-cards-and-shorts
+        run: python -X utf8 scripts/selftest.py
+      - name: Self test, render-disk-safety
+        working-directory: skills/render-disk-safety
+        run: python -X utf8 scripts/selftest.py
+      - name: Self test, scene-list-to-video
+        working-directory: skills/scene-list-to-video
+        run: python -X utf8 scripts/selftest.py
+      - name: Self test, voiceover-with-word-timing
+        working-directory: skills/voiceover-with-word-timing
+        run: python -X utf8 scripts/selftest.py
+      - name: Self test, word-by-word-captions
+        working-directory: skills/word-by-word-captions
+        run: python -X utf8 scripts/selftest.py --require-render

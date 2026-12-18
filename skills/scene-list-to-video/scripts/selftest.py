@@ -191,6 +191,23 @@ def main():
         check("30 scenes with cuts and staged joins", code == 0 and probe_frames(d / "many" / "preview.mp4") == 180,
               out[-400:])
 
+        check("ffmpeg version text is read",
+              [sc.major_of(v) for v in ("ffmpeg version 6.1.1-3ubuntu5.2 Copyright", "ffmpeg version 7.0.2 Copyright",
+                                        "ffmpeg version n7.1 Copyright", "ffmpeg version 9.1-full_build-www.gyan.dev",
+                                        "ffmpeg version N-118000-gabcdef Copyright")] == [6, 7, 7, 9, 99]
+              and [sc.major_of("ffmpeg version N-1-g1 libavfilter  9. 12.100 /  9. 12.100"),
+                   sc.major_of("ffmpeg version N-2-g2 libavfilter 10.  4.100 / 10.  4.100")] == [6, 7])
+
+        def crowded(m):
+            # many layers make the filtergraph longer than LONG_GRAPH, so it is passed to ffmpeg as a file
+            scene(m)["layers"] = [layer(x=i % 60, y=i % 30) for i in range(60)]
+
+        code, out = cli(movie(crowded), "--out", d / "crowded")
+        graph_files = list((d / "crowded").glob("graphs/*.txt"))
+        check("a filtergraph over LONG_GRAPH characters is read from a file and renders",
+              code == 0 and graph_files and max(len(g.read_text(encoding="utf-8")) for g in graph_files) >= sc.LONG_GRAPH
+              and probe_frames(d / "crowded" / "preview.mp4") == 40, out[-400:])
+
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=blue:s=64x36:r=25:d=0.5", "-pix_fmt",
                         "yuv420p", str(d / "short.mp4")], check=True)
         code, out = cli(movie(lambda m: m["scenes"][1].update(background={"video": "short.mp4"})), "--out", d / "vid")

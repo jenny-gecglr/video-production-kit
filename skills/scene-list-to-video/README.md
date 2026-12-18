@@ -193,7 +193,7 @@ Exit codes: `0` done, `1` ffmpeg failed, `2` bad input or missing approval.
 python scripts/selftest.py
 ```
 
-It paints its own pictures in a temporary folder, feeds the validator broken movie files, renders, and reads pixels back to check the wipe direction and the length. The last line is `SELFTEST OK 42/42`.
+It paints its own pictures in a temporary folder, feeds the validator broken movie files, renders, and reads pixels back to check the wipe direction and the length. The last line is `SELFTEST OK 44/44`.
 
 ## FAQ
 

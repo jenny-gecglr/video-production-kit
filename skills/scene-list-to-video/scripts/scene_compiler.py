@@ -73,6 +73,25 @@ KEYS = {
 }
 
 
+def major_of(version_text):
+    """Major version from the text of `ffmpeg -version`. A git build does not name one: libavfilter 10 or newer
+    is ffmpeg 7 or newer, and a build that says neither counts as new."""
+    found = re.search(r"ffmpeg version n?(\d+)\.", version_text)
+    if found:
+        return int(found.group(1))
+    lavfi = re.search(r"libavfilter\s+(\d+)\.", version_text)
+    return (7 if int(lavfi.group(1)) >= 10 else 6) if lavfi else 99
+
+
+@functools.lru_cache(maxsize=None)
+def ffmpeg_major():
+    try:
+        out = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+    except OSError:
+        return 99
+    return major_of(out)
+
+
 class SpecError(Exception):
     pass
 
@@ -466,7 +485,8 @@ class Compiler:
             return ["-filter_complex", graph]
         name = f"graphs/{sha(graph)}.txt"
         (self.out / name).write_text(graph, encoding="utf-8")
-        return ["-/filter_complex", name]
+        # "-/filter_complex <file>" needs ffmpeg 7; older ffmpeg (Ubuntu 24.04 has 6.1) reads the file with -filter_complex_script
+        return ["-/filter_complex" if ffmpeg_major() >= 7 else "-filter_complex_script", name]
 
     # ------------------------------------------------------------ one scene
     def scene_job(self, s, head, tail):

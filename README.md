@@ -89,26 +89,67 @@ GO: research may start
 
 Each skill works on its own. You do not need the others to use one.
 
+How the kit runs when all six skills are used on one video. Each tool box names the script that does the work.
+
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","edgeLabelBackground":"#1F3026","tertiaryTextColor":"#C7B3A3"}}}%%
-flowchart LR
-    S["Your script"] --> A{"You approve"}
-    A --> T["voiceover-with-word-timing"]
-    T --> K["word-by-word-captions"]
-    I["Pictures and clips"] --> F["scene-list-to-video"]
-    I --> Q["quote-cards-and-shorts"]
-    F --> B["Put picture, sound and captions together"]
-    K --> B
-    B --> V{"You watch it"}
-    V --> D["render-disk-safety"]
-    D --> O["Finished video"]
-    Q --> R["Card or short video"]
-    class S,I,B cBase
-    class A,V cGate
-    class T,K,F,Q,D cTool
-    class O,R cOut
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#1F3026"},"flowchart":{"nodeSpacing":25,"rankSpacing":25,"padding":8,"wrappingWidth":300}}}%%
+flowchart TD
+    I1["Script text"]
+    I2["Your own pictures and clips"]
+    ORC["Claude Code assistant follows each SKILL.md, runs the scripts and passes files on. The tools do not call each other"]
+    GATE["approvals.py can-start reads steps.json and decisions.md. GO only when every earlier step has the user's phrase and a paid step has its own unused yes. A paid yes works once"]
+    T1["tts.py without --run: chunks and price estimate, nothing sent"]
+    H2["Human approval: voice and price"]
+    A1["tts.py --run: Inworld TTS narration with word timestamps, refuses to start if the estimate is above --max-usd"]
+    V1["Optional second opinion: whisper_words.py with faster-whisper, then compare_timings.py"]
+    H3["Human approval: listen to names and unusual terms"]
+    T4["scene_compiler.py: check, chapter preview, one cached clip per scene"]
+    H5["Human approval: chapter preview, then a yes to the final render"]
+    DSK["render_disk.py gate: stops with exit 3 if free space is below --min-gb"]
+    FIN["scene_compiler.py --final --approve-final: final video"]
+    T3["karaoke_ass.py: word by word captions, test clip, then full burn"]
+    H4["Human approval: caption look, then the full burn"]
+    H7["Human approval: video uploaded or delivered, delete list shown"]
+    Q3["render_disk.py clean: probes and fully decodes the final video unless --quick, else REFUSED and nothing deleted"]
+    T56["pick_images.py, quote_card.py, make_reel.py: unused pictures only, card, contact sheet, reel"]
+    Q2["make_reel.py VERIFY: codec, pixel format, size, length and file size measured with ffprobe"]
+    H6["Human approval: video ok after VERIFY (text ok and storyboard ok were given before rendering)"]
+    E1["Error handling: exit 1 or 2 on failure, exit 3 for low disk space or too few unused pictures, BLOCKED or REFUSED records nothing. A rerun reuses cached TTS chunks and scene clips"]
+    OUT1["Final video with narration and captions, joined audio, timestamps.json, subtitles.srt"]
+    OUT2["Quote card or vertical reel"]
+
+    I1 --> ORC
+    I2 --> ORC
+    ORC --> GATE
+    GATE -->|"GO"| T1
+    T1 --> H2
+    H2 -->|"yes"| A1
+    A1 --> H3
+    H3 -.->|"optional"| V1
+    H3 -->|"narration and timings"| T4
+    T4 --> H5
+    H5 --> DSK
+    DSK -->|"space ok"| FIN
+    FIN --> T3
+    T3 --> H4
+    H4 --> OUT1
+    OUT1 --> H7
+    H7 --> Q3
+    GATE -.->|"optional"| T56
+    T56 --> Q2
+    Q2 --> H6
+    H6 --> OUT2
+    GATE -.-> E1
+    A1 -.-> E1
+    DSK -.-> E1
+    Q3 -.-> E1
+
+    class I1,I2,ORC,A1,E1 cBase
+    class GATE,H2,H3,H5,DSK,H4,H7,Q3,Q2,H6 cGate
+    class T1,T4,FIN,T3,T56,V1 cTool
+    class OUT1,OUT2 cOut
     classDef cBase fill:#1F3026,stroke:#8F8E66,color:#C7B3A3,stroke-width:1.5px
-    classDef cGate fill:#582377,stroke:#A3787B,color:#E6D9CC,stroke-width:1.5px
+    classDef cGate fill:#4D1C2C,stroke:#A3787B,color:#E6D9CC,stroke-width:1.5px
     classDef cTool fill:#C7B3A3,stroke:#8F8E66,color:#1D0C15,stroke-width:1.5px
     classDef cOut fill:#77732C,stroke:#C7B3A3,color:#F2E8DD,stroke-width:1.5px
 ```

@@ -13,6 +13,7 @@ Examples:
 Exit codes: 0 done, 1 ffmpeg failed, 2 bad input or missing approval.
 """
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -391,9 +392,20 @@ def check_picture(path):
         raise SpecError(f"cannot decode: {path}")
 
 
+@functools.lru_cache(maxsize=None)
+def _digest(path, size, mtime_ns):
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
 def signature(path):
+    """Path, size and a hash of the content: a file edited in place keeps its size and time stamp
+    more often than you would think (copy tools, restores, same-size edits)."""
     st = Path(path).stat()
-    return f"{path}|{st.st_size}|{st.st_mtime_ns}"
+    return f"{path}|{st.st_size}|{_digest(str(path), st.st_size, st.st_mtime_ns)}"
 
 
 def sha(data):

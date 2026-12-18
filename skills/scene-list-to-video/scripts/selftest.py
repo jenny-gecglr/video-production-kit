@@ -8,6 +8,7 @@ checked by looking at real output. Needs ffmpeg and ffprobe.
 import argparse
 import copy
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -196,6 +197,31 @@ def main():
         clip = d / "vid" / "preview.mp4"
         check("short video background holds its last frame", code == 0 and probe_frames(clip) == 40
               and is_blue(pixel(clip, 39, 0.5, 0.8)), out[-500:])
+
+        # same path, same byte size, same modified time, different picture: the old clip must not come back
+        stale = d / "stale.png"
+        red_bytes = (d / "red.png").read_bytes()
+        stale.write_bytes(red_bytes)
+        sm = movie(lambda m: m.update(scenes=[
+            {"id": "a", "duration": 1, "background": {"image": "stale.png"}},
+            {"id": "b", "duration": 1, "background": {"image": "blue.png"}}]), name="stale.json")
+        code, out = cli(sm, "--out", d / "stale")
+        check("stale test: first build renders both", code == 0 and "rendered 2 of 2" in out, out)
+        first = stale.stat()
+        blue_bytes = (d / "blue.png").read_bytes()
+        if len(blue_bytes) <= len(red_bytes):
+            stale.write_bytes(blue_bytes + b"\0" * (len(red_bytes) - len(blue_bytes)))   # bytes after IEND are ignored
+            os.utime(stale, ns=(first.st_atime_ns, first.st_mtime_ns))
+            now = stale.stat()
+            check("stale test: size and time stamp really are equal",
+                  (now.st_size, now.st_mtime_ns) == (first.st_size, first.st_mtime_ns), str(now))
+            code, out = cli(sm, "--out", d / "stale")
+            check("same size and time, new content: the scene renders again",
+                  code == 0 and "rendered 1 of 2" in out and "b: cached" in out, out)
+            check("the new picture is what shows", is_blue(pixel(d / "stale" / "preview.mp4", 5, 0.5, 0.8)),
+                  str(pixel(d / "stale" / "preview.mp4", 5, 0.5, 0.8)))
+        else:
+            check("stale test: blue picture fits in the red one's size", False, f"{len(blue_bytes)} > {len(red_bytes)}")
 
         half = (d / "red.png").read_bytes()
         (d / "half.png").write_bytes(half[:len(half) // 2])

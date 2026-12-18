@@ -177,7 +177,7 @@ Then ask for something like "make a slideshow video from these pictures with a c
 python scripts/selftest.py
 ```
 
-It paints its own pictures in a temporary folder, feeds the validator broken movie files, renders, and reads pixels back to check the wipe direction and the length. The last line is `SELFTEST OK 38/38`.
+It paints its own pictures in a temporary folder, feeds the validator broken movie files, renders, and reads pixels back to check the wipe direction and the length. The last line is `SELFTEST OK 42/42`.
 
 ## FAQ
 

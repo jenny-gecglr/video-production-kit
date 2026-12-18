@@ -4,13 +4,7 @@
 
 *Python CLI and Claude Code skill*
 
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-blueviolet)
-![Python: Pillow and FFmpeg](https://img.shields.io/badge/python-Pillow%20and%20FFmpeg-informational)
-
-## See it in ten seconds
-
-A sample library of four generated pictures, three of them already copied into a job folder, then a 12 second video:
+`pick_images.py` finds pictures in your library that no earlier job folder has used, `quote_card.py` writes your lines on one of them, and `make_reel.py` builds a vertical video from a storyboard file and measures the result with ffprobe.
 
 ```text
 $ python scripts/pick_images.py sample/library --used sample/jobs --need 3 --copy-to sample/jobs/day1
@@ -29,6 +23,63 @@ video: sample/reel.mp4
 h264 High, yuv420p, 1080x1920, 12.00 s, audio none, 0.6 MB
 VERIFY OK
 ```
+
+**Needs:** Python 3.8+ and Pillow. FFmpeg and ffprobe, with libx264, only for the video.
+
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-blueviolet)
+![Python: Pillow and FFmpeg](https://img.shields.io/badge/python-Pillow%20and%20FFmpeg-informational)
+
+## Try it, no pictures needed
+
+`make_sample.py` makes a sample library of four generated pictures and a storyboard. The next line copies three unused ones into a job folder:
+
+```bash
+git clone https://github.com/jenny-gecglr/video-production-kit
+cd video-production-kit/skills/quote-cards-and-shorts
+python -m pip install Pillow
+python examples/make_sample.py sample
+python scripts/pick_images.py sample/library --used sample/jobs --need 3 --copy-to sample/jobs/day1
+```
+
+```
+sample written to sample
+library: 4 | used: 0 | UNUSED: 4
+copied sample/jobs/day1/dawn_203001011200.jpg
+copied sample/jobs/day1/dusk_203001031200.jpg
+copied sample/jobs/day1/night_203001041200.jpg
+```
+
+### A card, a contact sheet and a video
+
+```bash
+python scripts/quote_card.py sample/library/night_203001041200.jpg sample/card.jpg "You do not have to hurry." "Start where you are." --footer "your name"
+python scripts/make_reel.py sample/storyboard.json --sheet sample/sheet.jpg
+python scripts/make_reel.py sample/storyboard.json --out sample/reel.mp4
+```
+
+```
+sample/card.jpg (1080x1350)
+storyboard OK: 4 scene(s), 12 s
+sheet: sample/sheet.jpg
+storyboard OK: 4 scene(s), 12 s
+video: sample/reel.mp4
+h264 High, yuv420p, 1080x1920, 12.00 s, audio none, 0.6 MB
+VERIFY OK
+```
+
+The last command needs FFmpeg. To add sound, put `"voice": "voice.mp3"` or `"music": "music.mp3"` in the storyboard. Voice plays at its own level, with no level change. Music is mixed under it at a fixed gain set with `--music-gain` (dB, default -18) and fades in and out; it is looped or cut to the video length.
+
+## Use it as a Claude Code skill
+
+```bash
+# skip the clone if you already have it
+git clone https://github.com/jenny-gecglr/video-production-kit
+mkdir -p ~/.claude/skills
+cp -r video-production-kit/skills/quote-cards-and-shorts ~/.claude/skills/
+```
+
+Then ask, for example, "make a quote card from my library". [SKILL.md](SKILL.md) makes the assistant stop for your approval of the text, the storyboard and the finished file, and it never posts anything on its own.
 
 ## Why this exists
 
@@ -69,21 +120,6 @@ flowchart TD
 
 There is no database. The copies in your job folders are the record.
 
-## Quick start
-
-```bash
-git clone https://github.com/jenny-gecglr/video-production-kit
-cd video-production-kit/skills/quote-cards-and-shorts
-python -m pip install Pillow
-python examples/make_sample.py sample
-python scripts/pick_images.py sample/library --used sample/jobs --need 3 --copy-to sample/jobs/day1
-python scripts/quote_card.py sample/library/night_203001041200.jpg sample/card.jpg "You do not have to hurry." "Start where you are." --footer "your name"
-python scripts/make_reel.py sample/storyboard.json --sheet sample/sheet.jpg
-python scripts/make_reel.py sample/storyboard.json --out sample/reel.mp4
-```
-
-The last command needs FFmpeg. To add sound, put `"voice": "voice.mp3"` or `"music": "music.mp3"` in the storyboard. Voice plays at its own level, with no level change. Music is mixed under it at a fixed gain set with `--music-gain` (dB, default -18) and fades in and out; it is looped or cut to the video length.
-
 ## Options
 
 | Tool | Option | Default | Meaning |
@@ -108,17 +144,6 @@ The last command needs FFmpeg. To add sound, put `"voice": "voice.mp3"` or `"mus
 | | `--max-mb` | 10 | Fail verification above this size, 0 for none |
 
 Exit codes: 0 ok, 1 the video failed verification, 2 bad input, 3 not enough unused images.
-
-## Use it as a Claude Code skill
-
-```bash
-# skip the clone if you already have it
-git clone https://github.com/jenny-gecglr/video-production-kit
-mkdir -p ~/.claude/skills
-cp -r video-production-kit/skills/quote-cards-and-shorts ~/.claude/skills/
-```
-
-Then ask, for example, "make a quote card from my library". [SKILL.md](SKILL.md) makes the assistant stop for your approval of the text, the storyboard and the finished file, and it never posts anything on its own.
 
 ## What makes it different
 
@@ -156,7 +181,7 @@ If you want attractive templates or animated captions, use an editor. This skill
 python scripts/selftest.py
 ```
 
-It makes its own pictures, sound and storyboards, breaks each rule on purpose and ends with `SELFTEST OK 55/55`. Without FFmpeg the five video cases are skipped and it says so.
+It makes its own pictures, sound and storyboards, breaks each rule on purpose and ends with `SELFTEST OK 59/59`. Without FFmpeg the five video cases are skipped and it says so.
 
 ## FAQ
 

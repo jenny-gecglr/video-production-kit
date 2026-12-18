@@ -4,19 +4,39 @@
 
 *Python CLI and Claude Code skill*
 
+You write one JSON file with the scenes: pictures, moving layers, text and transitions. The tool renders one clip per scene with ffmpeg, keeps each clip under a fingerprint of everything that goes into it, and joins them into one video.
+
+![Four frames of the demo video](examples/demo_frames.png)
+
+**Needs:** Python 3 (standard library only), ffmpeg and ffprobe.
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2.svg) ![Language: Python](https://img.shields.io/badge/language-Python-blue.svg)
 
-## See it in ten seconds
+## Try it, no pictures needed
 
-The demo draws its own pictures, then turns them into a video. After the first run, one caption in scene `s2` was changed and the same command was run again:
+The first script paints its own pictures and writes a movie file, the second renders a preview from it:
+
+```bash
+git clone https://github.com/jenny-gecglr/video-production-kit
+cd video-production-kit/skills/scene-list-to-video
+python scripts/make_demo.py demo
+python scripts/scene_compiler.py demo/demo.json --out build
+```
 
 ```
+wrote demo\demo.json
 preview 854x480 at 30 fps, 3 scenes, 12.00 s
-  s1: rendered in 2.5 s, then fade 0.40 s
-  s2: rendered in 2.9 s, then paper_wipe 0.90 s
-  s3: rendered in 3.1 s
+  s1: rendered in 3.2 s, then fade 0.40 s
+  s2: rendered in 4.1 s, then paper_wipe 0.90 s
+  s3: rendered in 4.6 s
 rendered 3 of 3 scenes; wrote ...\build\preview.mp4
+```
 
+### Change one scene, render again
+
+After the first run, one caption in scene `s2` was changed and the same command was run again:
+
+```
 preview 854x480 at 30 fps, 3 scenes, 12.00 s
   s1: cached, then fade 0.40 s
   s2: rendered in 2.9 s, then paper_wipe 0.90 s
@@ -24,9 +44,25 @@ preview 854x480 at 30 fps, 3 scenes, 12.00 s
 rendered 1 of 3 scenes; wrote ...\build\preview.mp4
 ```
 
-The 12 second result of the final render is in [examples/demo.mp4](examples/demo.mp4). Four of its frames:
+### Final render
 
-![Four frames of the demo video](examples/demo_frames.png)
+A final render needs two flags:
+
+```bash
+python scripts/scene_compiler.py demo/demo.json --out build --final --approve-final
+```
+
+The results are `build/preview.mp4` and `build/final.mp4`. The 12 second result of the final render is in [examples/demo.mp4](examples/demo.mp4); the frames at the top are from it.
+
+## Use it as a Claude Code skill
+
+```bash
+git clone https://github.com/jenny-gecglr/video-production-kit
+mkdir -p ~/.claude/skills
+cp -r video-production-kit/skills/scene-list-to-video ~/.claude/skills/
+```
+
+Then ask for something like "make a slideshow video from these pictures with a chapter preview first". [SKILL.md](SKILL.md) tells the agent to show previews and to ask before a final render.
 
 ## Why this exists
 
@@ -72,18 +108,6 @@ flowchart LR
     classDef cTool fill:#C7B3A3,stroke:#8F8E66,color:#1D0C15,stroke-width:1.5px
     classDef cOut fill:#77732C,stroke:#C7B3A3,color:#F2E8DD,stroke-width:1.5px
 ```
-
-## Quick start
-
-```
-git clone https://github.com/jenny-gecglr/video-production-kit
-cd video-production-kit/skills/scene-list-to-video
-python scripts/make_demo.py demo
-python scripts/scene_compiler.py demo/demo.json --out build
-python scripts/scene_compiler.py demo/demo.json --out build --final --approve-final
-```
-
-The results are `build/preview.mp4` and `build/final.mp4`.
 
 ## The movie file
 
@@ -135,16 +159,6 @@ Positions and sizes are in the `width` x `height` space of the movie, so the pre
 | `--threads N` | ffmpeg threads, default 2, so the computer stays usable |
 
 Exit codes: `0` done, `1` ffmpeg failed, `2` bad input or missing approval.
-
-## Use it as a Claude Code skill
-
-```bash
-git clone https://github.com/jenny-gecglr/video-production-kit
-mkdir -p ~/.claude/skills
-cp -r video-production-kit/skills/scene-list-to-video ~/.claude/skills/
-```
-
-Then ask for something like "make a slideshow video from these pictures with a chapter preview first". [SKILL.md](SKILL.md) tells the agent to show previews and to ask before a final render.
 
 ## What makes it different
 

@@ -1,10 +1,16 @@
 # video-production-kit
 
-![video-production-kit](assets/banner.jpg)
+<img src="assets/banner.jpg" alt="video-production-kit" width="770">
 
 **A kit of 6 Claude Code skills that together take a narrated video from script to finished file, with your yes at the steps that cost money or cannot be undone.**
 
 *Collection of Claude Code skills, each with a Python CLI*
+
+A narrated video made with AI tools has a few steps where one mistake is expensive: paid narration, a long final render, render files deleted too early. Each skill takes one of those steps, checks its own result with a script, and leaves the costly or final decision to you.
+
+![Words appearing one by one in a fixed line](skills/word-by-word-captions/examples/demo.gif)
+
+**Needs:** Python 3 and ffmpeg for most skills. What each skill needs is in the table below.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-6%20skills-582377.svg)
 
@@ -21,15 +27,46 @@
 
 Every skill folder has its own `README.md` (examples, options, limits) and `SKILL.md`.
 
+## Try it, one command
+
+The captions in the GIF above come from word-by-word-captions. From the kit folder, one command writes the subtitle file from the example word timings:
+
+```bash
+git clone https://github.com/jenny-gecglr/video-production-kit
+cd video-production-kit
+python skills/word-by-word-captions/scripts/karaoke_ass.py --words skills/word-by-word-captions/examples/words.json -o captions.ass
+```
+
+```
+OK: 20 words, 3 sentences, 1920x1080 -> captions.ass
+```
+
+Every skill also has a self test that needs no account and spends nothing:
+
+```bash
+cd skills/gated-video-production-pipeline
+python scripts/selftest.py
+```
+
+```
+SELFTEST OK 27/27
+```
+
+## Install as Claude Code skills
+
+```bash
+git clone https://github.com/jenny-gecglr/video-production-kit
+mkdir -p ~/.claude/skills
+cp -r video-production-kit/skills/gated-video-production-pipeline ~/.claude/skills/
+```
+
+Change the skill name for another one, or copy all of them with `cp -r video-production-kit/skills/* ~/.claude/skills/`. The commands are written for bash; on Windows use Git Bash.
+
 ## Why this exists
 
 A narrated video made with AI tools has a few steps where one mistake is expensive: paid narration, a long final render, render files deleted before the video is safe, an assistant that builds on a script nobody approved. Each skill here takes one of those steps, checks its own result with a script, and leaves the costly or final decision to you.
 
-## See it in ten seconds
-
-Captions from word-by-word-captions, rendered by its own script from the example word timings:
-
-![Words appearing one by one in a fixed line](skills/word-by-word-captions/examples/demo.gif)
+## More examples
 
 Four frames of the demo video that scene-list-to-video builds from a JSON list of scenes:
 
@@ -84,23 +121,6 @@ gated-video-production-pipeline sits around the whole flow: it keeps the record 
 |---|---|
 | [google-flow-video-image-generator](https://github.com/jenny-gecglr/google-flow-video-image-generator) | Generates the pictures and clips in Google Flow that you can then assemble with this kit. |
 | [pick-the-right-animation-tool](https://github.com/jenny-gecglr/pick-the-right-animation-tool) | Helps choose a code-based animation tool for a scene. |
-
-## Install
-
-```bash
-git clone https://github.com/jenny-gecglr/video-production-kit
-mkdir -p ~/.claude/skills
-cp -r video-production-kit/skills/gated-video-production-pipeline ~/.claude/skills/
-```
-
-Change the skill name for another one, or copy all of them with `cp -r video-production-kit/skills/* ~/.claude/skills/`. The commands are written for bash; on Windows use Git Bash.
-
-To try a skill without installing it:
-
-```bash
-cd video-production-kit/skills/gated-video-production-pipeline
-python scripts/selftest.py
-```
 
 ## Limits
 

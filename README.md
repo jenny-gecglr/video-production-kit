@@ -12,9 +12,9 @@ A narrated video made with AI tools has a few steps where one mistake is expensi
 
 **Needs:** Python 3 and ffmpeg for most skills. What each skill needs is in the table below.
 
-**Tested with:** Python 3.12 and ffmpeg on Windows 11.
+**Tested with:** Python 3.12, Pillow and ffmpeg on Ubuntu (GitHub Actions runs the six self-tests on every push) and on Windows 11.
 
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-6%20skills-582377.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-6%20skills-582377.svg) ![Self-test](https://github.com/jenny-gecglr/video-production-kit/actions/workflows/selftest.yml/badge.svg)
 
 ## The skills
 

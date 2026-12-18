@@ -2,6 +2,8 @@
 
 **Intermediate render files are deleted only after the final video has been decoded and checked, and you have said it is delivered.**
 
+*Python CLI and Claude Code skill*
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2.svg) ![Language: Python](https://img.shields.io/badge/language-Python-blue.svg)
 
 ## See it in ten seconds

@@ -2,6 +2,8 @@
 
 **Describe your video as a list of scenes in JSON, and after an edit only the scenes you touched are rendered again.**
 
+*Python CLI and Claude Code skill*
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2.svg) ![Language: Python](https://img.shields.io/badge/language-Python-blue.svg)
 
 ## See it in ten seconds

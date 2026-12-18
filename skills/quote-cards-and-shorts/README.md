@@ -2,6 +2,8 @@
 
 **Quote cards and short vertical videos from your own pictures, without using a picture twice or writing over a file.**
 
+*Python CLI and Claude Code skill*
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-blueviolet)
 ![Python: Pillow and FFmpeg](https://img.shields.io/badge/python-Pillow%20and%20FFmpeg-informational)

@@ -4,6 +4,8 @@
 
 **A kit of 6 Claude Code skills that together take a narrated video from script to finished file, with your yes at the steps that cost money or cannot be undone.**
 
+*Collection of Claude Code skills, each with a Python CLI*
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-6%20skills-582377.svg)
 
 ## The skills

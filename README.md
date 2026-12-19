@@ -66,6 +66,16 @@ cp -r video-production-kit/skills/gated-video-production-pipeline ~/.claude/skil
 
 Change the skill name for another one, or copy all of them with `cp -r video-production-kit/skills/* ~/.claude/skills/`. The commands are written for bash; on Windows use Git Bash.
 
+## Example: three excerpts of a finished video
+
+These are three short parts of a finished English explainer about gravity. It was made with the same kind of line this kit describes: a script, pictures and clips from Google Flow, narration with word timing, word-by-word captions and an ffmpeg render. Click a poster to open the 1080p mp4.
+
+| Intro hook (0:00 to 0:58) | Falling cabin (7:40 to 8:44) | Why the apple falls (11:23 to 12:22) |
+|---|---|---|
+| [![Intro hook](examples/gravity-video-excerpts/01-intro-hook.jpg)](examples/gravity-video-excerpts/01-intro-hook.mp4) | [![Falling cabin](examples/gravity-video-excerpts/02-falling-cabin.jpg)](examples/gravity-video-excerpts/02-falling-cabin.mp4) | [![Why the apple falls](examples/gravity-video-excerpts/03-why-the-apple-falls.jpg)](examples/gravity-video-excerpts/03-why-the-apple-falls.mp4) |
+
+The excerpts are silent because the music is licensed separately; the full video is 19:46. Details for each excerpt are in [examples/gravity-video-excerpts/](examples/gravity-video-excerpts/).
+
 ## Why this exists
 
 Starting a channel and making a narrated video with AI tools has a few steps where one mistake is expensive: studying the wrong competitors, Flow credits spent by accident, paid narration, a long final render, render files deleted before the video is safe, an assistant that builds on a script nobody approved. Each skill here takes one of those steps, checks its own result with code where the result can be measured, and leaves the costly or final decision to you.

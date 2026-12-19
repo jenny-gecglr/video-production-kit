@@ -1,0 +1,77 @@
+{
+ "language": "en",
+ "words": 319,
+ "sentences": 25,
+ "sentence_length_average": 12.8,
+ "sentence_length_longest": 23,
+ "short_up_to_12_percent": 52.0,
+ "medium_13_to_24_percent": 48.0,
+ "long_25_plus_percent": 0.0,
+ "average_word_length": 4.08,
+ "unique_word_ratio_percent": 51.1,
+ "long_word_ratio_percent_over_6_letters": 11.9,
+ "most_repeated_words": [
+  [
+   "clock",
+   4
+  ],
+  [
+   "pendulum",
+   3
+  ],
+  [
+   "brass",
+   3
+  ],
+  [
+   "grows",
+   3
+  ],
+  [
+   "shrinks",
+   3
+  ],
+  [
+   "temperature",
+   3
+  ],
+  [
+   "know",
+   3
+  ],
+  [
+   "problem",
+   2
+  ],
+  [
+   "today",
+   2
+  ],
+  [
+   "going",
+   2
+  ],
+  [
+   "find",
+   2
+  ],
+  [
+   "hands",
+   2
+  ],
+  [
+   "still",
+   2
+  ],
+  [
+   "record",
+   2
+  ],
+  [
+   "every",
+   2
+  ]
+ ],
+ "note": "Formulas use estimated syllables: approximate, for comparison only.",
+ "flesch_reading_ease": 82.5
+}

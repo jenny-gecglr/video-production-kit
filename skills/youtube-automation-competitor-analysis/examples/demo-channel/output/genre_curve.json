@@ -1,0 +1,143 @@
+{
+ "video_count": 18,
+ "channel_age_days_by_oldest_video": 706,
+ "upload_interval_days": 39.2,
+ "newer_half_median_views_per_day": 321,
+ "older_half_median_views_per_day": 295,
+ "newer_to_older_ratio": 1.09,
+ "videos_used_for_curve_aged_7_days_or_more": 18,
+ "age_vs_views_per_day_rank_correlation": 0.02,
+ "top_video_share_percent": 15.7,
+ "top_video_age_days": 669,
+ "videos": [
+  {
+   "id": "DEMO0000017",
+   "age_days": 40,
+   "views": 3100,
+   "views_per_day": 78,
+   "duration_sec": 444
+  },
+  {
+   "id": "DEMO0000016",
+   "age_days": 76,
+   "views": 4200,
+   "views_per_day": 55,
+   "duration_sec": 366
+  },
+  {
+   "id": "DEMO0000012",
+   "age_days": 188,
+   "views": 81300,
+   "views_per_day": 432,
+   "duration_sec": 888
+  },
+  {
+   "id": "DEMO0000007",
+   "age_days": 242,
+   "views": 163500,
+   "views_per_day": 676,
+   "duration_sec": 906
+  },
+  {
+   "id": "DEMO0000014",
+   "age_days": 284,
+   "views": 62700,
+   "views_per_day": 221,
+   "duration_sec": 720
+  },
+  {
+   "id": "DEMO0000003",
+   "age_days": 315,
+   "views": 298400,
+   "views_per_day": 947,
+   "duration_sec": 972
+  },
+  {
+   "id": "DEMO0000010",
+   "age_days": 327,
+   "views": 104900,
+   "views_per_day": 321,
+   "duration_sec": 804
+  },
+  {
+   "id": "DEMO0000013",
+   "age_days": 365,
+   "views": 70200,
+   "views_per_day": 192,
+   "duration_sec": 612
+  },
+  {
+   "id": "DEMO0000008",
+   "age_days": 388,
+   "views": 139800,
+   "views_per_day": 360,
+   "duration_sec": 738
+  },
+  {
+   "id": "DEMO0000005",
+   "age_days": 432,
+   "views": 214700,
+   "views_per_day": 497,
+   "duration_sec": 834
+  },
+  {
+   "id": "DEMO0000015",
+   "age_days": 453,
+   "views": 55100,
+   "views_per_day": 122,
+   "duration_sec": 570
+  },
+  {
+   "id": "DEMO0000004",
+   "age_days": 476,
+   "views": 251900,
+   "views_per_day": 529,
+   "duration_sec": 684
+  },
+  {
+   "id": "DEMO0000009",
+   "age_days": 531,
+   "views": 121400,
+   "views_per_day": 229,
+   "duration_sec": 588
+  },
+  {
+   "id": "DEMO0000002",
+   "age_days": 552,
+   "views": 366200,
+   "views_per_day": 663,
+   "duration_sec": 768
+  },
+  {
+   "id": "DEMO0000011",
+   "age_days": 589,
+   "views": 92600,
+   "views_per_day": 157,
+   "duration_sec": 714
+  },
+  {
+   "id": "DEMO0000006",
+   "age_days": 635,
+   "views": 187300,
+   "views_per_day": 295,
+   "duration_sec": 642
+  },
+  {
+   "id": "DEMO0000001",
+   "age_days": 669,
+   "views": 412800,
+   "views_per_day": 617,
+   "duration_sec": 870
+  },
+  {
+   "id": "DEMO0000018",
+   "age_days": 706,
+   "views": 2600,
+   "views_per_day": 4,
+   "duration_sec": 318
+  }
+ ],
+ "rough_hints": [
+  "Newer and older videos get similar views per day: no clear curve."
+ ]
+}

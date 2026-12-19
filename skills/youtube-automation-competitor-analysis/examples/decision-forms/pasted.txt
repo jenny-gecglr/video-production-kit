@@ -1,0 +1,5 @@
+Subject lines
+
+S1) Put the main topic first => Take
+S2) Ask a question in the subject => Skip
+S3) Keep it under 50 characters => Merge  | NOTE: 60 is enough for us

@@ -1,0 +1,87 @@
+{
+ "title": "The channel's own identity decisions",
+ "summary": [
+  "This form collects the things YOU choose (tone, colours, voice, character, do-nots) in one place; they all go into an 'our own decisions' section of the master.",
+  "If you know nothing about this, that is fine: pick 'Help me choose' and I will suggest 3 options. If you have decided, write it in the note.",
+  "If a question does not fit you, pick 'Not needed'. When finished press 'Copy result' and paste it."
+ ],
+ "options": [
+  "I have decided (write it in the note)",
+  "Help me choose",
+  "Not needed"
+ ],
+ "items": [
+  {
+   "id": "K1",
+   "title": "K1. What should the channel sound like? (tone)",
+   "description": "What this is: how you talk to the viewer. Examples: 'a calm sage', 'a curious friend', 'a serious documentary narrator'. Why it matters: every sentence of every script is written in this tone; if it is not written down, the tone changes from video to video. Not sure? Choose 'Help me choose'.",
+   "suggestion": "If you have decided, write it in the note; if you do not know, choose 'Help me choose'."
+  },
+  {
+   "id": "K2",
+   "title": "K2. Who is the narrator? (voice)",
+   "description": "What this is: the voice that reads the video. Examples: 'AI voice, male, slow' or 'my own voice'. Why it matters: the voice is part of the channel's identity and changing it later surprises viewers. Write the voice name and speed in the note.",
+   "suggestion": "If you have decided, write it in the note; if you do not know, choose 'Help me choose'."
+  },
+  {
+   "id": "K3",
+   "title": "K3. How should the visuals look? (one sentence)",
+   "description": "What this is: the style of the pictures in the video. Examples: 'hand-painted gouache', 'photo-realistic', 'old engravings'. Why it matters: the pictures are produced from this sentence; without it every scene comes out in a different style.",
+   "suggestion": "If you have decided, write it in the note; if you do not know, choose 'Help me choose'."
+  },
+  {
+   "id": "K4",
+   "title": "K4. Colour palette (4 to 6 colours)",
+   "description": "What this is: the channel's colours. Example: 'deep navy #1B2A41, warm sand #D9C7A3, soft red #C8553D'. Why it matters: when thumbnails, subtitles and pictures share colours, the channel is recognised. If you do not know colour codes, describe the colours in words and I will find the codes.",
+   "suggestion": "If you have decided, write it in the note; if you do not know, choose 'Help me choose'."
+  },
+  {
+   "id": "K5",
+   "title": "K5. How should on-screen text and subtitles look?",
+   "description": "What this is: font, colour and place of subtitles and cards. Example: 'bottom centre, bold white, word by word'. Why it matters: many viewers watch without sound, so the subtitles are the channel's face.",
+   "suggestion": "If you have decided, write it in the note; if you do not know, choose 'Help me choose'."
+  },
+  {
+   "id": "K6",
+   "title": "K6. Is there a character who appears in every video?",
+   "description": "What this is: a fixed narrator or mascot. Examples: 'a retired sea captain', 'a small orange robot'. Why it matters: if the character does not look the same every time nobody recognises it, so age, clothes, colours and face are written as a character card. If there is none, choose 'Not needed'.",
+   "suggestion": "If you have decided, write it in the note; if you do not know, choose 'Help me choose'."
+  },
+  {
+   "id": "K7",
+   "title": "K7. Should the videos always happen in the same place?",
+   "description": "What this is: a fixed room or world. Examples: 'a cosy workshop', 'a plain studio'. Why it matters: a fixed place makes the videos look like one channel and makes picture production easier. If you do not want one, choose 'Not needed'.",
+   "suggestion": "If you have decided, write it in the note; if you do not know, choose 'Help me choose'."
+  },
+  {
+   "id": "K8",
+   "title": "K8. How should thumbnails (cover pictures) look?",
+   "description": "What this is: the cover picture of the video on YouTube. Example: 'one big object on the left, 3 to 5 words on the right, our own colours'. Why it matters: people choose a video by its thumbnail first, and a family of thumbnails makes the channel recognisable.",
+   "suggestion": "If you have decided, write it in the note; if you do not know, choose 'Help me choose'."
+  },
+  {
+   "id": "K9",
+   "title": "K9. What will we never do?",
+   "description": "What this is: a do-not list. Examples: 'no horror images', 'no unsourced claims', 'no black background', 'never copy another channel's text'. Why it matters: if it is not written, tools and writers may still do it.",
+   "suggestion": "If you have decided, write it in the note; if you do not know, choose 'Help me choose'."
+  },
+  {
+   "id": "K10",
+   "title": "K10. How do we open and close a video?",
+   "description": "What this is: the signature of the first seconds and of the last sentence. Example: 'the first sentence is the strongest idea, the closing ties to one lesson'. Why it matters: the opening keeps the viewer and the closing brings the next video. Never copy a competitor's sentences, write your own shape.",
+   "suggestion": "If you have decided, write it in the note; if you do not know, choose 'Help me choose'."
+  },
+  {
+   "id": "K11",
+   "title": "K11. Music and sound effects: yes or no?",
+   "description": "What this is: the background sound. Example: 'very quiet calm music, no effects'. Why it matters: music licences and sound balance cause trouble later. Undecided? Write 'try in the first video'.",
+   "suggestion": "If you have decided, write it in the note; if you do not know, choose 'Help me choose'."
+  },
+  {
+   "id": "K12",
+   "title": "K12. Channel name, slogan and short code",
+   "description": "What this is: the name, a one-line slogan and a short code used in file names. Example: 'Quiet Science Hour, slogan \"Big ideas, slowly\", code QSH'. Why it matters: files, thumbnails and descriptions are all written with these names.",
+   "suggestion": "If you have decided, write it in the note; if you do not know, choose 'Help me choose'."
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+DEMO MASTER PROMPT (invented channel, invented numbers)
+
+Everything in this file is invented. It is the master an invented creator would write after studying "Marrowgate Clockworks", which is not a real channel. It is written only from the accepted rows of decisions.md (Take, Merge, Note). Every accepted row carries its tag [PR-<No>] and the measured value it rests on.
+
+CHANNEL
+An English, faceless explainer channel about old mechanical objects and why they misbehave. One narrator, calm and curious.
+
+TITLE RULES
+- Keep a title at about 7 words; the competitor's median is 7 words, none over 70 characters, measured on 33 titles. [PR-A4-1]
+- A title may end in a question mark only when the opening of the video answers that question; 15.2 percent of the competitor's titles end in a question mark. [PR-A4-3]
+- Why, What, When or Who may start a title, but do not start two titles in a row with the same word; 21.2 percent of the competitor's titles start with one of them. [PR-A4-4]
+
+LENGTH
+- Aim at the competitor's median length of 11.9 minutes; its measured range was 5.3 to 16.2 minutes on 18 videos. [PR-A4-5]
+
+TOPICS
+- Plan evergreen topics only, no news topics; the competitor's newer to older views per day ratio is about 1.1, with no clear curve. [PR-A4-7]
+
+OPENING
+- Open with one concrete object and one question, both within the first 100 words. [PR-A4-9]
+
+NARRATOR
+- Speak to the viewer now and then, and never in back to back sentences. The competitor uses you or your 25 times per 1000 words, we aim lower. [PR-A4-8]
+
+CALL TO ACTION
+- Ask for the subscription and the comment once, in the closing part; the competitor asks at about 91 percent of the video. No call to action in the opening. [PR-A4-10]
+
+BANS
+- No sentence and no run of 4 words taken from a competitor transcript; the method is adapted, the wording is our own.
+- No news or trend topics (see the TOPICS rule).
+- No call to action before the closing part (see the CALL TO ACTION rule).

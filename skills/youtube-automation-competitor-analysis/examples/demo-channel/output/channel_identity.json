@@ -1,0 +1,168 @@
+{
+ "file": "examples\\demo-channel\\videos\\01_412800_DEMO0000001\\transcript.txt",
+ "words": 318,
+ "characters": 1671,
+ "unique_word_ratio_percent": 50.9,
+ "pronouns_per_1000_words": {
+  "you/your": 25.2,
+  "we/our/us": 25.2,
+  "I/my": 6.3
+ },
+ "marker_density_per_1000_words": {
+  "lesson_exam": 0.0,
+  "story_history": 6.29,
+  "analogy": 9.43,
+  "curiosity_question": 6.29,
+  "honest_caveat": 9.43,
+  "sensational_words": 0.0,
+  "currentness_trend": 0.0,
+  "timeless_evergreen": 3.14
+ },
+ "numbers_and_years": {
+  "years (1600-2099)": 1,
+  "digits": 1
+ },
+ "cta_positions_percent": {
+  "subscribe": [
+   91
+  ],
+  "comment": [
+   91,
+   92
+  ],
+  "like": [],
+  "reference_to_earlier_video": [
+   94,
+   95,
+   95
+  ],
+  "next_video": [
+   100
+  ]
+ },
+ "hook_sample_first_150_words": "Look at a pendulum clock for a moment. It seems simple, but it hides a problem that most people never notice. Today we are going to find that problem, and we are going to find it together. Imagine you are holding a pendulum clock in your hands. It is quiet, and it looks calm. Why does it still drift, even when nothing is wrong? The answer starts with the brass rod that grows and shrinks with the temperature. In 1851 a clockmaker wrote a short note about exactly this. He was not famous. He simply kept a record of every small fault he fixed, and that record is the reason we know what we know today. Here is the part that surprised me. It is not the big parts that fail. It is the brass rod that grows and shrinks with the temperature. Think about it like a chain: one",
+ "most_repeated_words": [
+  [
+   "clock",
+   4
+  ],
+  [
+   "pendulum",
+   3
+  ],
+  [
+   "brass",
+   3
+  ],
+  [
+   "grows",
+   3
+  ],
+  [
+   "shrinks",
+   3
+  ],
+  [
+   "temperature",
+   3
+  ],
+  [
+   "know",
+   3
+  ],
+  [
+   "problem",
+   2
+  ],
+  [
+   "today",
+   2
+  ],
+  [
+   "going",
+   2
+  ],
+  [
+   "find",
+   2
+  ],
+  [
+   "hands",
+   2
+  ],
+  [
+   "still",
+   2
+  ],
+  [
+   "record",
+   2
+  ],
+  [
+   "every",
+   2
+  ]
+ ],
+ "markers_in_ten_slices": [
+  {
+   "slice": "0-10%",
+   "curiosity_question": 0,
+   "analogy": 0,
+   "story_history": 0
+  },
+  {
+   "slice": "10-20%",
+   "curiosity_question": 1,
+   "analogy": 1,
+   "story_history": 1
+  },
+  {
+   "slice": "20-30%",
+   "curiosity_question": 0,
+   "analogy": 0,
+   "story_history": 1
+  },
+  {
+   "slice": "30-40%",
+   "curiosity_question": 0,
+   "analogy": 0,
+   "story_history": 0
+  },
+  {
+   "slice": "40-50%",
+   "curiosity_question": 0,
+   "analogy": 2,
+   "story_history": 0
+  },
+  {
+   "slice": "50-60%",
+   "curiosity_question": 1,
+   "analogy": 0,
+   "story_history": 0
+  },
+  {
+   "slice": "60-70%",
+   "curiosity_question": 0,
+   "analogy": 0,
+   "story_history": 0
+  },
+  {
+   "slice": "70-80%",
+   "curiosity_question": 0,
+   "analogy": 0,
+   "story_history": 0
+  },
+  {
+   "slice": "80-90%",
+   "curiosity_question": 0,
+   "analogy": 0,
+   "story_history": 0
+  },
+  {
+   "slice": "90-100%",
+   "curiosity_question": 0,
+   "analogy": 0,
+   "story_history": 0
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Questions 1: A4 Title, duration, genre, narrator, opening</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Layout: single column; every row is one decision (option buttons + note); a copyable result at the bottom. */
+:root{--bg:#f6f4f7;--surface:#fff;--fg:#241f2b;--muted:#6b6475;--line:#e2dde8;--accent:#8a4f6b;--accent-fg:#fff;--ok:#2f7a55;--no:#a23a3a;
+--font:system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17141b;--surface:#211d27;--fg:#efeaf3;--muted:#a59cb0;--line:#372f40;--accent:#d08aa9;--accent-fg:#1a1220;--ok:#6cc99a;--no:#e48a8a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17141b;--surface:#211d27;--fg:#efeaf3;--muted:#a59cb0;--line:#372f40;--accent:#d08aa9;--accent-fg:#1a1220;--ok:#6cc99a;--no:#e48a8a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 120px}
+.wrap{max-width:760px;margin:0 auto}h1{font-size:24px;line-height:1.2;margin:0 0 10px}.summary{color:var(--muted);margin:0 0 16px;padding-left:18px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}
+.t{font-weight:600}.d{color:var(--muted);font-size:13px;margin-top:2px}.rec{font-size:13px;color:var(--accent);margin-top:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{font:inherit;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;min-height:40px}
+.opts button.first[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--surface);font-weight:600}
+.opts button.middle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600}
+.opts button.last[aria-pressed="true"]{background:var(--no);border-color:var(--no);color:var(--surface);font-weight:600}
+textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px;resize:vertical}
+.out{min-height:200px;font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--surface)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px;justify-content:space-between}
+.copy{font:inherit;font-weight:600;padding:9px 16px;border-radius:8px;border:0;background:var(--accent);color:var(--accent-fg);cursor:pointer;min-height:40px}
+.msg{font-size:13px;color:var(--accent);min-height:18px}button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<div class="wrap"><h1>Questions 1: A4 Title, duration, genre, narrator, opening</h1><ul class="summary"><li>Pick one on every row: Take, Merge or Skip. Add a note if you like.</li><li>What was measured in the competitor sits next to what we have. The data does not prove what brings the views.</li><li>When you are done, press &#x27;Copy result&#x27; and paste it into the chat.</li></ul><div id="list"></div>
+<h2>Result</h2><textarea id="out" class="out" readonly aria-label="Result text"></textarea><div class="msg" id="msg" role="status"></div></div>
+<div class="bar"><span id="count">0 / 0</span><button class="copy" id="copyBtn" type="button">Copy result</button></div>
+<script>
+const G=[{"id": "A4-1", "title": "A4-1. How long are the titles?", "description": "Competitor: Median 7 words, none over 70 characters || Ours: We have not decided yet || Difference: Unknown || Support: Measured on 33 titles", "suggestion": "Take: keep titles at about 7 words"}, {"id": "A4-2", "title": "A4-2. Do titles carry a number?", "description": "Competitor: 9.1 percent contain a digit || Ours: No rule yet || Difference: Unknown || Support: Measured on 33 titles", "suggestion": "Merge: use a number only when the video is a list"}, {"id": "A4-3", "title": "A4-3. Do titles ask a question?", "description": "Competitor: 15.2 percent end in a question mark || Ours: No rule yet || Difference: Unknown || Support: Measured on 33 titles", "suggestion": "Take: one title in about seven asks a question"}, {"id": "A4-4", "title": "A4-4. Do titles start with Why, What, When or Who?", "description": "Competitor: 21.2 percent do || Ours: No rule yet || Difference: Unknown || Support: Measured on 33 titles", "suggestion": "Merge: allow it, but vary the first word"}, {"id": "A4-5", "title": "A4-5. How long is a video?", "description": "Competitor: Median 11.9 minutes, from 5.3 to 16.2 || Ours: No rule yet || Difference: Unknown || Support: Measured on 18 videos", "suggestion": "Take: aim at 11 to 14 minutes"}, {"id": "A4-6", "title": "A4-6. Are the shortest videos worth making?", "description": "Competitor: The 3 least viewed are 5 to 7.5 minutes: an update, a Q&A and a tour || Ours: No rule yet || Difference: Unknown || Support: Measured on 3 videos", "suggestion": "Skip: no update, Q&A or tour videos"}, {"id": "A4-7", "title": "A4-7. Is it an evergreen or a trend channel?", "description": "Competitor: Newer to older views per day is about 1.1 (shifts a little with the run date), no clear curve || Ours: Not applicable yet || Difference: Unknown || Support: Measured on 18 videos", "suggestion": "Take: plan evergreen topics, no news topics"}, {"id": "A4-8", "title": "A4-8. Does the narrator talk to the viewer?", "description": "Competitor: 25 uses of you or your per 1000 words || Ours: No rule yet || Difference: Unknown || Support: Measured on 1 transcript", "suggestion": "Take: speak to the viewer in about every fourth sentence"}, {"id": "A4-9", "title": "A4-9. How does the video open?", "description": "Competitor: A curiosity question within the first 100 words || Ours: No rule yet || Difference: Unknown || Support: Measured on 1 transcript", "suggestion": "Take: open with one concrete object and one question"}, {"id": "A4-10", "title": "A4-10. Where does the call to action sit?", "description": "Competitor: Subscribe and comment at about 91 percent of the video || Ours: No rule yet || Difference: Unknown || Support: Measured on 1 transcript", "suggestion": "Merge: ask once, near the end"}];const KEY="quick_form_0f7878d2fcf7434ca9d6";let S={},N={};
+try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");S=x.S||{};N=x.N||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S,N}))}catch(e){}}
+G.forEach(it=>{const r=document.createElement("div");r.className="row";const h=document.createElement("div");
+h.innerHTML='<div class="t"></div><div class="d"></div><div class="rec"></div>';h.children[0].textContent=it.title;h.children[1].textContent=(it.description||"").split(" || ").join(String.fromCharCode(10));h.children[1].style.whiteSpace="pre-line";h.children[2].textContent=it.suggestion?("My suggestion: "+it.suggestion):"";
+const o=document.createElement("div");o.className="opts";["Take", "Merge", "Skip"].forEach((l,ix,all)=>{const c=ix===0?"first":ix===all.length-1?"last":"middle";const b=document.createElement("button");b.type="button";b.textContent=l;b.classList.add(c);b.dataset.id=it.id;b.dataset.l=l;b.onclick=()=>{S[it.id]=S[it.id]===l?undefined:l;save();paint()};o.appendChild(b)});
+const n=document.createElement("textarea");n.placeholder="Note (optional)";n.value=N[it.id]||"";n.oninput=()=>{N[it.id]=n.value;save();paint()};
+r.append(h,o,n);document.getElementById("list").appendChild(r)});
+function paint(){document.querySelectorAll(".opts button").forEach(b=>b.setAttribute("aria-pressed",S[b.dataset.id]===b.dataset.l?"true":"false"));
+document.getElementById("count").textContent=G.filter(x=>S[x.id]).length+" / "+G.length+" answered";
+let t=document.title.toUpperCase()+"\n\n";G.forEach(x=>{t+=x.id+") "+x.title+": "+(S[x.id]||"NOT ANSWERED")+(N[x.id]?"  | NOTE: "+N[x.id].replace(/\n/g," "):"")+"\n"});document.getElementById("out").value=t}
+paint();
+document.getElementById("copyBtn").onclick=async()=>{const ta=document.getElementById("out"),m=document.getElementById("msg");
+try{await navigator.clipboard.writeText(ta.value);m.textContent="Copied. Now paste it into the chat."}catch(e){ta.removeAttribute("readonly");ta.focus();ta.select();m.textContent="Text selected, press Ctrl+C to copy.";ta.setAttribute("readonly","")}};
+</script>

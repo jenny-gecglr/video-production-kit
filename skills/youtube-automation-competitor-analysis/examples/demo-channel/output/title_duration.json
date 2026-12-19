@@ -1,0 +1,155 @@
+{
+ "title_count": 33,
+ "video_meta_count": 18,
+ "words_mean": 6.7,
+ "words_median": 7,
+ "characters_mean": 35.2,
+ "characters_over_70": 0,
+ "ratio_percent": {
+  "contains_digit": 9.1,
+  "question_mark": 15.2,
+  "you_your_address": 15.2,
+  "ALL_CAPS_word": 0.0,
+  "separator_dash_pipe_colon": 9.1,
+  "starts_with_how_to": 3.0,
+  "starts_with_why_what_when_who": 21.2
+ },
+ "most_common_first_word": [
+  [
+   "the",
+   7
+  ],
+  [
+   "why",
+   4
+  ],
+  [
+   "what",
+   3
+  ],
+  [
+   "how",
+   3
+  ],
+  [
+   "is",
+   2
+  ],
+  [
+   "a",
+   2
+  ],
+  [
+   "i",
+   1
+  ],
+  [
+   "5",
+   1
+  ],
+  [
+   "cleaning",
+   1
+  ],
+  [
+   "three",
+   1
+  ]
+ ],
+ "most_common_word_pairs": [
+  [
+   "a clock",
+   4
+  ],
+  [
+   "old clock",
+   2
+  ],
+  [
+   "what is",
+   2
+  ],
+  [
+   "inside a",
+   2
+  ],
+  [
+   "at the",
+   2
+  ],
+  [
+   "in the",
+   2
+  ],
+  [
+   "and a",
+   2
+  ],
+  [
+   "why every",
+   1
+  ],
+  [
+   "every old",
+   1
+  ],
+  [
+   "clock runs",
+   1
+  ],
+  [
+   "runs slow",
+   1
+  ],
+  [
+   "slow in",
+   1
+  ],
+  [
+   "in winter",
+   1
+  ],
+  [
+   "i rebuilt",
+   1
+  ],
+  [
+   "rebuilt a",
+   1
+  ]
+ ],
+ "views_median": 113150.0,
+ "views_max": 412800,
+ "duration_min": {
+  "min": 5.3,
+  "median": 11.9,
+  "max": 16.2
+ },
+ "top_5_by_views": [
+  {
+   "views": 412800,
+   "duration_min": 14.5,
+   "title": "Why Every Old Clock Runs Slow in Winter"
+  },
+  {
+   "views": 366200,
+   "duration_min": 12.8,
+   "title": "I Rebuilt a 1890s Clock Movement With Hand Tools"
+  },
+  {
+   "views": 298400,
+   "duration_min": 16.2,
+   "title": "The Hidden Flaw Inside Your Wristwatch"
+  },
+  {
+   "views": 251900,
+   "duration_min": 11.4,
+   "title": "5 Mistakes That Ruin Antique Clocks"
+  },
+  {
+   "views": 214700,
+   "duration_min": 13.9,
+   "title": "What Nobody Tells You About Mechanical Time"
+  }
+ ]
+}

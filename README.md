@@ -8,6 +8,26 @@
 
 A narrated video made with AI tools starts before the script: you study a channel that already works, plan your own, then make pictures and clips, narration, a render and captions. A few of these steps are expensive when one thing goes wrong: Flow credits, paid narration, a long final render, render files deleted too early. Each skill takes one part of that line, checks its own result with code where the result can be measured, and leaves the costly or final decision to you.
 
+## Example: excerpts of finished videos
+
+Here are eight short excerpts of finished videos made with this kind of line; click a poster to open the 1080p clip with sound.
+
+They come from finished English videos made with the same kind of line this kit describes: a script, pictures and clips from Google Flow, narration with word timing, word-by-word captions and an ffmpeg render.
+
+Four parts of an explainer about gravity, in a flat vector illustration style (19:46 in full):
+
+| Intro hook (0:00 to 0:58) | Falling cabin (7:40 to 8:44) | Why the apple falls (11:23 to 12:22) | Closing (18:58 to 19:46) |
+|---|---|---|---|
+| [![Intro hook](examples/gravity-video-excerpts/01-intro-hook.jpg)](examples/gravity-video-excerpts/01-intro-hook.mp4) | [![Falling cabin](examples/gravity-video-excerpts/02-falling-cabin.jpg)](examples/gravity-video-excerpts/02-falling-cabin.mp4) | [![Why the apple falls](examples/gravity-video-excerpts/03-why-the-apple-falls.jpg)](examples/gravity-video-excerpts/03-why-the-apple-falls.mp4) | [![Closing](examples/gravity-video-excerpts/04-closing.jpg)](examples/gravity-video-excerpts/04-closing.mp4) |
+
+The opening and the closing of two depth psychology videos, with painted baroque-style pictures (18:17 and 18:58 in full):
+
+| First video, opening (0:00 to 0:58) | First video, closing (17:17 to 18:10) | Second video, opening (0:00 to 1:00) | Second video, closing (18:10 to 18:58) |
+|---|---|---|---|
+| [![First video, opening](examples/psychology-video-excerpts/01-lost-friends-intro.jpg)](examples/psychology-video-excerpts/01-lost-friends-intro.mp4) | [![First video, closing](examples/psychology-video-excerpts/02-lost-friends-closing.jpg)](examples/psychology-video-excerpts/02-lost-friends-closing.mp4) | [![Second video, opening](examples/psychology-video-excerpts/03-worst-ending-intro.jpg)](examples/psychology-video-excerpts/03-worst-ending-intro.mp4) | [![Second video, closing](examples/psychology-video-excerpts/04-worst-ending-closing.jpg)](examples/psychology-video-excerpts/04-worst-ending-closing.mp4) |
+
+The voice in each clip is the narration of the finished video. Under it plays a newly generated royalty-free instrumental bed, kept quiet; the music of the full videos is licensed separately and is not in these clips. The captions are burned into the picture word by word. Details for each excerpt are in [examples/gravity-video-excerpts/](examples/gravity-video-excerpts/) and [examples/psychology-video-excerpts/](examples/psychology-video-excerpts/).
+
 ![Words appearing one by one in a fixed line](skills/word-by-word-captions/examples/demo.gif)
 
 **Needs:** Python 3 and ffmpeg for most skills. The analysis and Flow skills also work through Chrome and the accounts listed in their own READMEs. What each skill needs is in the table below.
@@ -65,16 +85,6 @@ cp -r video-production-kit/skills/gated-video-production-pipeline ~/.claude/skil
 ```
 
 Change the skill name for another one, or copy all of them with `cp -r video-production-kit/skills/* ~/.claude/skills/`. The commands are written for bash; on Windows use Git Bash.
-
-## Example: three excerpts of a finished video
-
-These are three short parts of a finished English explainer about gravity. It was made with the same kind of line this kit describes: a script, pictures and clips from Google Flow, narration with word timing, word-by-word captions and an ffmpeg render. Click a poster to open the 1080p mp4.
-
-| Intro hook (0:00 to 0:58) | Falling cabin (7:40 to 8:44) | Why the apple falls (11:23 to 12:22) |
-|---|---|---|
-| [![Intro hook](examples/gravity-video-excerpts/01-intro-hook.jpg)](examples/gravity-video-excerpts/01-intro-hook.mp4) | [![Falling cabin](examples/gravity-video-excerpts/02-falling-cabin.jpg)](examples/gravity-video-excerpts/02-falling-cabin.mp4) | [![Why the apple falls](examples/gravity-video-excerpts/03-why-the-apple-falls.jpg)](examples/gravity-video-excerpts/03-why-the-apple-falls.mp4) |
-
-The excerpts are silent because the music is licensed separately; the full video is 19:46. Details for each excerpt are in [examples/gravity-video-excerpts/](examples/gravity-video-excerpts/).
 
 ## Why this exists
 

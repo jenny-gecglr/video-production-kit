@@ -10,23 +10,45 @@ A narrated video made with AI tools starts before the script: you study a channe
 
 ## Example: excerpts of finished videos
 
-Here are eight short excerpts of finished videos made with this kind of line; click a poster to open the 1080p clip with sound.
+Eight short 1080p excerpts with sound from finished English videos made with this kind of line (script, Google Flow pictures and clips, narration with word timing, word-by-word captions, ffmpeg render); each one plays right here.
 
-They come from finished English videos made with the same kind of line this kit describes: a script, pictures and clips from Google Flow, narration with word timing, word-by-word captions and an ffmpeg render.
+**Gravity explainer** (flat vector illustration style, 19:46 in full)
 
-Four parts of an explainer about gravity, in a flat vector illustration style (19:46 in full):
+Intro hook, 0:00 to 0:58
 
-| Intro hook (0:00 to 0:58) | Falling cabin (7:40 to 8:44) | Why the apple falls (11:23 to 12:22) | Closing (18:58 to 19:46) |
-|---|---|---|---|
-| [![Intro hook](examples/gravity-video-excerpts/01-intro-hook.jpg)](examples/gravity-video-excerpts/01-intro-hook.mp4) | [![Falling cabin](examples/gravity-video-excerpts/02-falling-cabin.jpg)](examples/gravity-video-excerpts/02-falling-cabin.mp4) | [![Why the apple falls](examples/gravity-video-excerpts/03-why-the-apple-falls.jpg)](examples/gravity-video-excerpts/03-why-the-apple-falls.mp4) | [![Closing](examples/gravity-video-excerpts/04-closing.jpg)](examples/gravity-video-excerpts/04-closing.mp4) |
+https://github.com/user-attachments/assets/02e1941a-e915-4e60-a150-5cd03a7bdf36
 
-The opening and the closing of two depth psychology videos, with painted baroque-style pictures (18:17 and 18:58 in full):
+Falling cabin, 7:40 to 8:44
 
-| First video, opening (0:00 to 0:58) | First video, closing (17:17 to 18:10) | Second video, opening (0:00 to 1:00) | Second video, closing (18:10 to 18:58) |
-|---|---|---|---|
-| [![First video, opening](examples/psychology-video-excerpts/01-lost-friends-intro.jpg)](examples/psychology-video-excerpts/01-lost-friends-intro.mp4) | [![First video, closing](examples/psychology-video-excerpts/02-lost-friends-closing.jpg)](examples/psychology-video-excerpts/02-lost-friends-closing.mp4) | [![Second video, opening](examples/psychology-video-excerpts/03-worst-ending-intro.jpg)](examples/psychology-video-excerpts/03-worst-ending-intro.mp4) | [![Second video, closing](examples/psychology-video-excerpts/04-worst-ending-closing.jpg)](examples/psychology-video-excerpts/04-worst-ending-closing.mp4) |
+https://github.com/user-attachments/assets/a9620912-6984-4eb9-8c55-3d6f2e15bb29
 
-The voice in each clip is the narration of the finished video. Under it plays a newly generated royalty-free instrumental bed, kept quiet; the music of the full videos is licensed separately and is not in these clips. The captions are burned into the picture word by word. Details for each excerpt are in [examples/gravity-video-excerpts/](examples/gravity-video-excerpts/) and [examples/psychology-video-excerpts/](examples/psychology-video-excerpts/).
+Why the apple falls, 11:23 to 12:22
+
+https://github.com/user-attachments/assets/3b0eedb9-20d0-46e4-8b84-220ff27da9fa
+
+Closing, 18:58 to 19:46
+
+https://github.com/user-attachments/assets/5aa9e96c-e3c7-41a7-aea1-a78ed7e485e8
+
+**Two depth psychology videos** (painted baroque-style pictures, 18:17 and 18:58 in full)
+
+First video, opening, 0:00 to 0:58
+
+https://github.com/user-attachments/assets/0b122402-cd8b-4d09-96b6-830020c34fff
+
+First video, closing, 17:17 to 18:10
+
+https://github.com/user-attachments/assets/fda21e4c-0ecd-4e3a-89ac-89103a429bd7
+
+Second video, opening, 0:00 to 1:00
+
+https://github.com/user-attachments/assets/0a220b98-def2-4c6e-8907-88766f8ee768
+
+Second video, closing, 18:10 to 18:58
+
+https://github.com/user-attachments/assets/ce92bd80-99e3-4de6-84df-ffbad71a13d0
+
+The voice is the narration of the finished video over a quiet, newly generated royalty-free instrumental bed (the original music is licensed separately and not included); descriptions of every excerpt are in [examples/gravity-video-excerpts/](examples/gravity-video-excerpts/README.md) and [examples/psychology-video-excerpts/](examples/psychology-video-excerpts/README.md).
 
 ![Words appearing one by one in a fixed line](skills/word-by-word-captions/examples/demo.gif)
 

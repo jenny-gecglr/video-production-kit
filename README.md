@@ -50,6 +50,12 @@ https://github.com/user-attachments/assets/ce92bd80-99e3-4de6-84df-ffbad71a13d0
 
 The voice is the narration of the finished video over a quiet, newly generated royalty-free instrumental bed (the original music is licensed separately and not included); descriptions of every excerpt are in [examples/gravity-video-excerpts/](examples/gravity-video-excerpts/README.md) and [examples/psychology-video-excerpts/](examples/psychology-video-excerpts/README.md).
 
+**Bonus: Jenny & Claude, the musical** (paper cut-outs animated with code, 0:30, complete)
+
+https://github.com/user-attachments/assets/3d750bf9-1283-47ea-9f14-f5ff18d34138
+
+This one was made separately, not with the skills in this kit. I gave Claude a short brief and my own AI-generated pictures; it wrote the story and the lyrics, moved the still pictures with code and had the song generated in Google Flow Music. It is sung in Turkish; the English lyrics are on [my profile](https://github.com/jenny-gecglr).
+
 **No script yet?** Try [youtube-automation-competitor-analysis](https://github.com/jenny-gecglr/youtube-automation-competitor-analysis) first: it studies a competitor channel from its link and ends with a channel setup, an audited master prompt and the script of your first video, which you can then bring to this kit.
 
 ![Words appearing one by one in a fixed line](skills/word-by-word-captions/examples/demo.gif)

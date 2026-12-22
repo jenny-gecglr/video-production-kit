@@ -70,7 +70,7 @@ This one was made separately, not with the skills in this kit. I gave Claude a s
 
 | Skill | What it does | Needs |
 |---|---|---|
-| [google-flow-video-image-generator](skills/google-flow-video-image-generator/) | Generates numbered images and clips in Google Flow from a prompt file, quotes the credit price and waits for your yes, then checks for gaps and makes a storyboard | Browser automation such as Claude in Chrome, a Google Flow account signed in through Chrome, ffmpeg; a cloud GPU notebook for 4K images recommended |
+| [script-to-google-flow-image-video-generator](skills/script-to-google-flow-image-video-generator/) | Turns your script into numbered images and clips in Google Flow: you pick from 48 styles and approve a sentence to scene table, and a Python check compares the prompts with the script. A ready prompt file works too. Quotes the credit price and waits for your yes, then checks for gaps and makes a storyboard and a rough cut | Python 3, ffmpeg, browser automation such as Claude in Chrome, a Google Flow account signed in through Chrome; a cloud GPU notebook for 4K images recommended |
 | [gated-video-production-pipeline](skills/gated-video-production-pipeline/) | Lets a step start only after your own approval sentence is in a decision log; the yes for a paid step works once | Python 3 |
 | [voiceover-with-word-timing](skills/voiceover-with-word-timing/) | Narrates a script with word timestamps and shows the price first | Python 3, ffmpeg, an Inworld key for real voice |
 | [scene-list-to-video](skills/scene-list-to-video/) | Renders a video from a JSON list of scenes, re-rendering only what changed | Python 3, ffmpeg |
@@ -150,7 +150,7 @@ How the kit runs when all seven skills are used on one video, from a script to t
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#4D1C2C","primaryTextColor":"#C7B3A3","primaryBorderColor":"#A3787B","lineColor":"#A3787B","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#4D1C2C","secondaryColor":"#4D1C2C","tertiaryColor":"#1D0C15","clusterBkg":"#1D0C15","clusterBorder":"#A3787B","titleColor":"#C7B3A3"},"flowchart":{"nodeSpacing":25,"rankSpacing":25,"padding":8,"wrappingWidth":300}}}%%
 flowchart TD
     I1["Script text"]
-    FL["Google Flow images and clips from a prompt file, numbered, credit price shown first"]
+    FL["Google Flow images and clips, numbered, credit price shown first. From a script: you approve the sentence to scene table, then check_prompts.py checks the prompts. A ready prompt file skips that part"]
     H1["Human approval: your yes before any credit is spent"]
     I2["Numbered pictures and clips from Flow, or your own pictures"]
     ORC["Claude Code assistant follows each SKILL.md, runs the scripts and passes files on. The tools do not call each other"]
@@ -175,7 +175,7 @@ flowchart TD
     OUT1["Final video with narration and captions, joined audio, timestamps.json, subtitles.srt"]
     OUT2["Quote card or vertical reel"]
 
-    I1 -->|"prompt file"| FL
+    I1 -->|"script or ready prompt file"| FL
     FL --> H1
     H1 -->|"yes"| I2
     I1 --> ORC
@@ -221,7 +221,7 @@ gated-video-production-pipeline sits around the production steps: it keeps the r
 | Repository | How it relates |
 |---|---|
 | [youtube-automation-competitor-analysis](https://github.com/jenny-gecglr/youtube-automation-competitor-analysis) | A separate repository, no longer inside this kit. Try it before this kit when you have no script yet: it studies a competitor channel and ends with a master prompt and the script of your first video. |
-| [google-flow-video-image-generator](https://github.com/jenny-gecglr/google-flow-video-image-generator) | Also published as its own repository; in this kit it is `skills/google-flow-video-image-generator`. |
+| [script-to-google-flow-image-video-generator](https://github.com/jenny-gecglr/script-to-google-flow-image-video-generator) | Also published as its own repository; in this kit it is `skills/script-to-google-flow-image-video-generator`. Its earlier name was `google-flow-video-image-generator`. |
 | [pick-the-right-animation-tool](https://github.com/jenny-gecglr/pick-the-right-animation-tool) | Helps choose a code-based animation tool for a scene. |
 
 ## Limits
@@ -229,7 +229,7 @@ gated-video-production-pipeline sits around the production steps: it keeps the r
 - The tools do not call each other. You, or your assistant, pass the files from one step to the next.
 - Nothing here posts to a video or social platform.
 - Real narration needs a paid Inworld key, and burning captions into a video with word-by-word-captions needs an ffmpeg build with libass.
-- Google Flow has no official API. google-flow-video-image-generator drives the Flow web app in your own logged-in Chrome session through browser automation. Check Google's terms of use and accept the account risk before using it. A redesign of Flow's interface can break steps.
+- Google Flow has no official API. script-to-google-flow-image-video-generator drives the Flow web app in your own logged-in Chrome session through browser automation. Check Google's terms of use and accept the account risk before using it. A redesign of Flow's interface can break steps.
 
 ## License
 

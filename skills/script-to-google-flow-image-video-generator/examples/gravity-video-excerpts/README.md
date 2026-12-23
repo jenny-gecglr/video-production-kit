@@ -2,7 +2,7 @@
 
 Four short excerpts of a finished video, kept here as examples of what a narrated video made with this kind of workflow looks like.
 
-The source is a 19 minute 46 second 4K English explainer about gravity, drawn in a flat vector illustration style. Each excerpt is cut at sentence boundaries and exported as a 1080p mp4 with sound, between 5.8 and 8.3 MB. The clips are hosted on GitHub as uploaded video assets, so each one plays right in this page.
+The source is a 19 minute 46 second 4K English explainer about gravity, drawn in a flat vector illustration style. Each excerpt is cut at sentence boundaries and exported as a 1080p mp4 with sound, between 5.8 and 8.3 MB. The videos are hosted on GitHub as uploaded video assets, so each one plays right in this page.
 
 ## 01 Intro hook
 
@@ -34,4 +34,4 @@ Each excerpt has an audio track. The voice is the narration of the finished vide
 
 ## How the video was made
 
-The full video is 19:46 long. All pictures and clips were generated in Google Flow, the narration is a text-to-speech voice with word timestamps, and the captions appear word by word from those timestamps. The final render was made with ffmpeg. The line behind it: script, Flow pictures and clips, narration with word timing, captions and an ffmpeg render.
+The full video is 19:46 long. All pictures and videos were generated in Google Flow, the narration is a text-to-speech voice with word timestamps, and the captions appear word by word from those timestamps. The final render was made with ffmpeg. The line behind it: script, Flow pictures and videos, narration with word timing, captions and an ffmpeg render.

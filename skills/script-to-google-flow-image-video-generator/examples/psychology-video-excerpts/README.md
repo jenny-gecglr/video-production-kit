@@ -2,7 +2,7 @@
 
 Four short excerpts of two finished videos, the opening and the closing of each, kept here as examples of what a narrated video made with this kind of workflow looks like.
 
-The sources are two 4K English videos about depth psychology, with painted baroque-style pictures. The first video is 18:17 long and is about a circle of friends that grows smaller; the second video is 18:58 long and is about the worst-case stories the mind tells at night. Each excerpt is cut at sentence boundaries and exported as a 1080p mp4 with sound, between 5.8 and 8.3 MB. The clips are hosted on GitHub as uploaded video assets, so each one plays right in this page.
+The sources are two 4K English videos about depth psychology, with painted baroque-style pictures. The first video is 18:17 long and is about a circle of friends that grows smaller; the second video is 18:58 long and is about the worst-case stories the mind tells at night. Each excerpt is cut at sentence boundaries and exported as a 1080p mp4 with sound, between 5.8 and 8.3 MB. The videos are hosted on GitHub as uploaded video assets, so each one plays right in this page.
 
 ## First video, opening
 
@@ -34,4 +34,4 @@ Each excerpt has an audio track. The voice is the narration of the finished vide
 
 ## How the videos were made
 
-The full videos are 18:17 and 18:58 long. All pictures and clips were generated in Google Flow, the narration is a text-to-speech voice with word timestamps, and the captions appear word by word from those timestamps. The final render was made with ffmpeg. The line behind them: script, Flow pictures and clips, narration with word timing, captions and an ffmpeg render.
+The full videos are 18:17 and 18:58 long. All pictures and videos were generated in Google Flow, the narration is a text-to-speech voice with word timestamps, and the captions appear word by word from those timestamps. The final render was made with ffmpeg. The line behind them: script, Flow pictures and videos, narration with word timing, captions and an ffmpeg render.

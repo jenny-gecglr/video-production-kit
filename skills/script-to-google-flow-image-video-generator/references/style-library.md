@@ -4,7 +4,9 @@
 
 ## How to use it
 
-1. Ask the user for a **group** first, then for a **style** inside that group.
+Choosing a style is optional. If the user skips it, use the natural look and append this to every prompt: `natural photograph, realistic colors and textures, soft natural light, no stylized effect`.
+
+1. If the user picks "one of the 48 styles" in the start window, ask for a **group** first, then for a **style** inside that group.
 2. Look for the style by name in Flow's own style picker: open a project, click `+` in the prompt box, then Style.
 3. **Still in the picker:** select it there.
 4. **Not in the picker** (Flow removed or renamed it, or it is one of the extra styles): append the description from this file to **every** prompt.

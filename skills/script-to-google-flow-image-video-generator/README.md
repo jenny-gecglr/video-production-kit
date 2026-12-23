@@ -2,23 +2,25 @@
 
 <img src="assets/banner.jpg" alt="Script to Google Flow Image and Video Generator" width="770">
 
-**Hand Claude your script, pick a style, and get back numbered images upscaled to 4K and Flow's 720p video scaled to 1080p, with a storyboard and a rough cut (silent if you have no narration yet). Nothing that costs credits starts without your yes.**
+**Hand Claude a script, or just an idea, pick a style if you like, and get back numbered images upscaled to 4K and Flow's 720p video scaled to 1080p, with a storyboard and a rough cut (silent if you have no narration). Nothing that costs credits starts without your yes.**
+
+**What it costs in Flow:** images are free (only Flow's own 4K download costs credits). Videos cost credits, and the price per video depends on the model, the length and the resolution. Claude tells you the price before anything that costs credits.
 
 *Claude Code skill*
 
-Claude asks for the style, the mix of stills and clips and the aspect ratio, then shows you which sentence gets which scene. Once you approve, it writes the prompts, checks them against your script word for word, and works the Flow web app in your own signed-in Chrome. Already have a prompt file? Hand that over instead.
+Claude opens a short window with your choices (style, images or videos, shape), all of them optional, then shows you a table of the scenes. Once you approve, it writes the prompts, checks them, and works the Flow web app in your own signed-in Chrome. With a script, the check compares every word. Without one, start from an idea, a short text, a scene list or your own prompts, or [change a single scene](#no-script-start-here) of something you already made.
 
-## Pick a style: 48 in the library
+## Pick a style, or skip it: 48 in the library
 
 One example of each style, all made in Flow with Nano Banana, at 0 credits in our run. Click the picture to see it in full size.
 
 [![Style gallery: 48 styles in six groups, one example image each](assets/style-gallery.jpg)](assets/style-gallery.jpg)
 
-You choose a group, then a style. 45 of them were seen in Flow's own style list in December 2026 and 3 are extras. If Flow still offers the style, Claude selects it there; if not, the written description from the [style library](references/style-library.md) goes into every prompt. You can also describe a style of your own or give a reference image.
+Choosing one is optional: skip it and the pictures get a natural, realistic photo look. If you want a style, you choose a group, then a style. 45 of them were seen in Flow's own style list in December 2026 and 3 are extras. If Flow still offers the style, Claude selects it there; if not, the written description from the [style library](references/style-library.md) goes into every prompt. You can also describe a style of your own or give a reference image.
 
 ## Example: what Flow produced
 
-Eight short 1080p excerpts with sound from finished English videos whose pictures and clips all came from Google Flow, with narration captions burned in word by word; each one plays right here.
+Eight short 1080p excerpts with sound from finished English videos whose pictures and videos all came from Google Flow, with narration captions burned in word by word; each one plays right here.
 
 **Gravity explainer** (flat vector illustration style, 19:46 in full)
 
@@ -76,25 +78,30 @@ This is a skill, so it runs inside Claude Code. Generating uses your Flow accoun
    git clone https://github.com/jenny-gecglr/script-to-google-flow-image-video-generator.git ~/.claude/skills/script-to-google-flow-image-video-generator
    ```
 
-2. Give Claude your script, plus the narration audio or subtitles if you have them, and ask:
+2. Give Claude what you have and ask. With a script, add the narration audio or subtitles if they exist:
 
    ```text
    Turn this script into scenes and generate them in Flow.
    ```
 
-Claude asks its three questions, shows the "sentence -> scene" table and waits. After your yes it writes and checks the prompts, opens a new Flow project and stops again at Flow's price. With a ready prompt file in the [format below](#the-prompt-file), ask "Generate this prompt file in Flow" and the script step is skipped. See the [example conversation](#example-conversation).
+   Without a script:
 
-**Contents:** [Styles](#pick-a-style-48-in-the-library) · [Example](#example-what-flow-produced) · [Why](#why-this-exists) · [Script to rough cut](#script-to-rough-cut) · [Sentence to scene](#sentence-to-scene) · [What makes it different](#what-makes-it-different) · [4K without the credit bill](#4k-without-the-credit-bill) · [How it works](#how-it-works) · [The prompt file](#the-prompt-file) · [Credit safety](#credit-safety) · [Quality targets](#quality-targets) · [Guardrails](#guardrails) · [Requirements](#requirements) · [Install](#install) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
+   ```text
+   Make 8 scenes in Flow about a lighthouse keeper's last night. No script.
+   ```
 
-## What's new in v2.0.0
+Claude opens [the start window](#the-start-window), shows the scene table and waits. After your yes it writes and checks the prompts, opens a new Flow project and stops again at Flow's price. With a ready prompt file in the [format below](#the-prompt-file), ask "Generate this prompt file in Flow" and the planning step is skipped. See the [example conversation](#example-conversation).
 
-- **Start from a script.** A ready prompt file is no longer required; Claude writes it from your script. The prompt file route still works as before.
-- **Style library.** 48 styles in six groups, with a gallery and a written description of each.
-- **Three questions first.** Style, mix of stills and clips, and aspect ratio are settled before anything is written.
-- **Sentence to scene table.** You approve which sentence gets which picture before any credit is spent.
-- **Prompt check.** `scripts/check_prompts.py` compares the prompt file with the script, and with the subtitles or the audio length if you have them.
-- **No codes in the pictures.** The request now tells Flow that the number is a file name only, after it was written into 3 of 48 images.
-- **New name.** The repository and the skill folder are now called `script-to-google-flow-image-video-generator`.
+**Contents:** [Styles](#pick-a-style-or-skip-it-48-in-the-library) · [Example](#example-what-flow-produced) · [Why](#why-this-exists) · [Start window](#the-start-window) · [Images before video](#tip-try-with-images-before-video) · [No script?](#no-script-start-here) · [Script to rough cut](#script-to-rough-cut) · [Sentence to scene](#sentence-to-scene) · [What makes it different](#what-makes-it-different) · [4K without the credit bill](#4k-without-the-credit-bill) · [How it works](#how-it-works) · [The prompt file](#the-prompt-file) · [Credit safety](#credit-safety) · [Quality targets](#quality-targets) · [Guardrails](#guardrails) · [Requirements](#requirements) · [Install](#install) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
+
+## What's new in v2.1.0
+
+- **A script is optional.** Start from an idea, a short text, a scene list or loose prompts and use the same line from table to rough cut.
+- **A start window.** Clickable questions show what you can choose: one of the 48 styles, your own style, or just continue. Every question can be skipped.
+- **Images before video.** Claude makes 3 test images before the first video, and the one you like guides the videos.
+- **Change one thing.** Ask for a new picture, a fixed detail, another sentence or another length in one scene; the pictures of the other scenes stay as they are.
+- **Run one step on its own.** Upscale, gap check, storyboard and rough cut also work with files you already have.
+- **The check works without a script.** Give `check_prompts.py` the prompt file alone and it looks at labels and times. With a script it still compares every word.
 
 Earlier versions: see the GitHub Releases page.
 
@@ -102,11 +109,11 @@ Earlier versions: see the GitHub Releases page.
 
 Producing hundreds of scenes by hand in Flow is slow and easy to get wrong. Every sentence needs a picture and a prompt, numbering gets lost, character descriptions are forgotten between batches, downloads arrive in the wrong size, and credits get spent by accident. Most people end up babysitting a browser tab for hours.
 
-This skill gives Claude one strict, repeatable routine for the whole line, so you hand over a script, approve the plan and review the result instead of clicking through it.
+This skill gives Claude one strict, repeatable routine for the whole line, so you hand over a script or an idea, approve the plan and review the result instead of clicking through it.
 
 | | By hand | **With this skill** |
 |---|---|---|
-| Planning scenes | Decide and write each prompt yourself | One table, sentence by sentence, for you to approve |
+| Planning scenes | Decide and write each prompt yourself | One table of all scenes for you to approve |
 | Matching the script | Skipped sentences found in the edit | Checked word for word before generating |
 | Submitting prompts | Paste, wait, repeat for every scene | Groups of 24, with your shared vocabulary block pasted before every group |
 | File names | Whatever Flow gives you | Every item renamed with its prompt number (001, 002, ...) |
@@ -115,15 +122,54 @@ This skill gives Claude one strict, repeatable routine for the whole line, so yo
 | Missing items | Found late, by eye | Counted and reported by number |
 | Review | Scroll through hundreds of files | Labeled storyboard sheets, then a rough cut |
 
+## The start window
+
+Every new set of scenes begins with a few clickable questions, so you see what you can choose. None of them is required: skip one and Claude uses the default and tells you so.
+
+| Question | If you skip it | You can also choose |
+|---|---|---|
+| Style | A natural, realistic photo look | One of the 48 styles, or a style you describe yourself |
+| Images or videos | Images only | Some videos, or mostly videos |
+| Shape | 16:9 | 9:16, or another one that Flow offers |
+| Number of scenes (without a script) | Claude proposes it | Your own number or total length |
+
+You still approve the scene table, and the price if there is one, before anything is generated.
+
+## Tip: try with images before video
+
+Making images in Flow is free; videos cost credits. So before the first video, Claude makes 3 test images. If the look is wrong, you change it while it is free. The image you like then guides the videos, which in the author's experience gives better results than text alone. Want to go straight to video? Just say so.
+
+Only Flow's own 4K download of an image costs credits, and this skill upscales outside Flow instead. This is how it was in December 2026; Flow shows the price before it makes new images or videos, and Claude checks it each time.
+
+## No script? Start here
+
+The whole line works without a script. Say what you have:
+
+| You have | What Claude does |
+|---|---|
+| An idea or a short text | Opens the start window, proposes the scenes in a table, then writes the prompts |
+| A list of scenes, or your own prompts | Keeps your order and wording, adds the numbers and times |
+| A finished prompt file | Goes straight to Flow |
+| One scene to change | Shows the old and new wording, generates only that scene, and keeps the old version until you say it can go |
+| A finished image or video with one wrong detail | Edits that detail in Flow |
+| One image or one video to make | Makes it, with no table and no files to prepare |
+| Files that are already made | Runs only the step you ask for: upscale, gap check, storyboard or rough cut |
+
+Scenes without a script are 6 seconds long unless you want another length or bring a music track to fit. The check then looks at the labels and the times:
+
+```bash
+python ~/.claude/skills/script-to-google-flow-image-video-generator/scripts/check_prompts.py --prompts prompts.txt
+```
+
 ## Script to rough cut
 
-1. **Bring the script.** Answer three questions and approve the scene table. Claude writes the prompt file and runs the check until it is clean.
+1. **Bring the script.** Choose in the start window, or skip it, and approve the scene table. Claude writes the prompt file and runs the check until it is clean.
 2. **Let Claude run the line.** It generates in Flow, asks before any credit is spent, numbers every output and downloads the project.
 3. **Check and review.** A gap check, storyboard sheets and a Python + ffmpeg rough cut show you what you have before you edit.
 
 ## Sentence to scene
 
-Each scene shows the sentence being spoken at that moment. An illustration, for a script without audio:
+With a script, each scene shows the sentence being spoken at that moment. An illustration, for a script without audio:
 
 | Scene | Sentence | Picture | Type | Time (estimated) |
 |---|---|---|---|---|
@@ -151,7 +197,7 @@ Run it from the folder that holds the three files. Use `python3` if `python` is 
 | Times | Durations match, no gap or overlap, video scenes 3 to 15 s |
 | Words | The map covers the script word for word, in order |
 | Subtitles, with `--srt FILE` | Same words as the script, and each scene starts within 1.5 s of its first word. The first scene is exempt, because it always starts at 0. |
-| Narration, with `--audio-seconds N` | The scenes end within 1 s of the narration length |
+| Narration or music, with `--audio-seconds N` | The scenes end within 1 s of the audio length |
 
 It prints `clean` or a list of problems. It checks the structure and not the quality of the pictures. `--selftest` runs its built-in test cases.
 
@@ -161,13 +207,14 @@ Flow's project download gives images at 1K and video at 720p, and its own bulk 4
 
 - **Images** are upscaled to **4K outside Flow** (for example Real-ESRGAN on a free cloud GPU notebook), keeping the prompt number in every file name.
 - **Video** comes out of the project zip at **720p** and is scaled to **1080p** with `ffmpeg`. This only resizes the 720p file: it adds no detail the 720p original does not have. Video is never upscaled to 4K, because that is very expensive in credits.
-- The result: 4K stills and 1080p clips scaled from the 720p originals, with the conversion done outside Flow.
+- The result: 4K images and 1080p videos scaled from the 720p originals, with the conversion done outside Flow.
 
 ## What makes it different
 
 These are the methods at the heart of the skill. The Flow ones were found by trial and error:
 
-- **The script leads.** Every scene belongs to exact words of the script, and a Python check finds skipped, repeated or changed words before you generate.
+- **If there is a script, it leads.** Every scene belongs to exact words of the script, and a Python check finds skipped, repeated or changed words before you generate.
+- **One change stays one change.** A new version of scene 7 does not touch the other scenes.
 - **You approve the plan, then the price.** The scene table and the credit cost are two separate questions.
 - **A style that does not depend on Flow's menu.** Flow's own style is used while it exists, and a written description stands in for it when it does not.
 - **File names stay out of the pictures.** Flow wrote the code into 3 of 48 images, so every request says it is a file name only.
@@ -183,10 +230,11 @@ These are the methods at the heart of the skill. The Flow ones were found by tri
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#582377","primaryTextColor":"#C7B3A3","primaryBorderColor":"#A3787B","lineColor":"#A3787B","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#582377"}}}%%
 flowchart TD
-    A["Your script<br/>audio and SRT optional"]:::cBase --> B{"Style, mix,<br/>aspect ratio?"}:::cGate
-    B --> C["Sentence to<br/>scene table"]:::cBase
+    A["Your script<br/>audio and SRT optional"]:::cBase --> B{"Start window<br/>style, mix, shape"}:::cGate
+    B --> C["Scene table"]:::cBase
     C --> D{"You approve<br/>the table"}:::cGate
-    D --> E["Write prompt file<br/>and map.tsv"]:::cBase
+    D --> E["Write prompt file,<br/>map.tsv with a script"]:::cBase
+    Q["Idea, short text,<br/>scene list"]:::cBase --> B
     E --> F["check_prompts.py"]:::cTool
     F -- "problems" --> E
     F -- "clean" --> G["Submit to Flow<br/>groups of 24"]:::cTool
@@ -206,7 +254,7 @@ flowchart TD
 
 | # | Step | What happens |
 |---|---|---|
-| 0 | Script to prompts | Three questions, the sentence to scene table, your approval, then the prompt file and the check. Skipped if you bring a prompt file. |
+| 0 | Script or idea to prompts | The start window, the scene table, your approval, then the prompt file and the check. Skipped if you bring a prompt file. |
 | 1 | Generate | A new Flow project per video. The shared vocabulary block plus one group of 24 prompts is pasted for each submission, and the credit cost is shown to you first. |
 | 2 | Rename | Every item is renamed with its prompt number (001, 002, ...), 24 at a time. |
 | 3 | Download | Main route: the project zip. Backup route: an optional download extension. Images are upscaled to 4K outside Flow, videos are scaled from 720p to 1080p with `ffmpeg`. |
@@ -216,7 +264,7 @@ flowchart TD
 
 ## The prompt file
 
-Claude writes this file from your script, or you bring your own. Each prompt starts with a label, followed by one paragraph:
+Claude writes this file from your script or idea, or you bring your own. Each prompt starts with a label, followed by one paragraph:
 
 ```text
 001 | IMAGE | 00:00.0-00:06.0 | 6.0 s
@@ -279,6 +327,8 @@ Or download the folder and place it at `~/.claude/skills/script-to-google-flow-i
 - "Turn this script into scenes and generate them in Flow."
 - "Here are the script, the narration and the subtitles. Make the scenes."
 - "Generate this prompt file in Flow."
+- "Make 8 scenes in Flow from this idea. No script."
+- "Change only scene 7: make it night."
 - "Make the storyboard for the scenes we just generated."
 - "Generate this one image in Flow."
 
@@ -288,18 +338,22 @@ An illustration of the flow (the numbers are made up; real prices are whatever F
 
 ```text
 You:    Turn this script into scenes and generate them in Flow.
-Claude: Three questions first. Which style group: light and color, camera and
-        framing, photo and print, space and decor, drawing and material, or
-        extra styles? How much should be stills and how much video? Which
-        aspect ratio?
-You:    Extra styles, watercolor. Mostly stills, some clips. 16:9.
+Claude: [window] Style: continue normally, pick one of the 48, or describe your
+        own? Images or videos? 16:9 or 9:16?
+You:    One of the 48. Mostly images, some videos. 16:9.
+Claude: Which group: light and color, camera and framing, photo and print,
+        space and decor, drawing and material, or extra styles?
+You:    Extra styles, watercolor.
 Claude: Here is the sentence to scene table: 48 scenes, 20 videos and 28
         images. There is no audio, so the times are estimates at about 2.5
         words per second. Approve the table?
 You:    Yes.
 Claude: The prompt file and map.tsv are written and the check prints clean.
-        I created a new Flow project and pasted the first group of 24 prompts
-        (10 videos, 14 images). Flow shows a cost of 180 credits. Approve?
+        I created a new Flow project. Here are 3 free test images before we
+        pay for video. Is the look right?
+You:    Yes, I like the second one.
+Claude: I will use it to guide the videos.
+        I pasted the first group of 24 prompts (10 videos, 14 images). Flow shows a cost of 180 credits. Approve?
 You:    Yes.
 Claude: Approved with the plain Approve button. Generation is running. When it
         finishes I will rename all 24 items 001 to 024 and then continue with
@@ -313,7 +367,13 @@ Claude: 48 of 48 files found, no missing numbers. Here are the two sheets of
 
 **Will it spend my credits automatically?** No. Anything that costs credits waits for your explicit yes.
 
-**Do I need a prompt file?** No. A script is enough. If you already have a prompt file, the script step is skipped.
+**Do I need a script?** No. An idea, a short text, a scene list or your own prompts work too. See [No script? Start here](#no-script-start-here).
+
+**Can I change just one scene?** Yes. Only that scene is generated again, and you see the price first if it costs credits.
+
+**Do I need a prompt file?** No. Claude writes it. If you already have one, the planning step is skipped.
+
+**Do I have to pick a style?** No. Without one, Claude uses a natural, realistic photo look.
 
 **What if Flow removes a style?** The style library has a written description of each one, and Claude adds it to every prompt instead.
 

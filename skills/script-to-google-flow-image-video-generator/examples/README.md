@@ -1,6 +1,6 @@
 # Examples
 
-Short excerpts of finished English videos whose pictures and clips were all generated in Google Flow. Every excerpt is a 1080p mp4 with sound, between 5.8 and 8.3 MB, hosted on GitHub as an uploaded video asset, so it plays right in the page. The voice is the narration of the finished video, with a quiet, newly generated royalty-free instrumental bed under it; the music of the full videos is licensed separately and is not included. The captions are burned into the picture word by word.
+Short excerpts of finished English videos whose pictures and videos were all generated in Google Flow. Every excerpt is a 1080p mp4 with sound, between 5.8 and 8.3 MB, hosted on GitHub as an uploaded video asset, so it plays right in the page. The voice is the narration of the finished video, with a quiet, newly generated royalty-free instrumental bed under it; the music of the full videos is licensed separately and is not included. The captions are burned into the picture word by word.
 
 | Folder | What is inside |
 |---|---|

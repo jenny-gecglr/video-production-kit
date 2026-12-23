@@ -34,4 +34,4 @@ Each excerpt has an audio track. The voice is the narration of the finished vide
 
 ## How the video was made
 
-The full video is 19:46 long. All pictures and clips were generated in Google Flow, the narration is a text-to-speech voice with word timestamps, and the captions appear word by word from those timestamps. The final render was made with ffmpeg. The line behind it: script, Flow pictures and clips, narration with word timing, captions and an ffmpeg render.
+The full video is 19:46 long. All pictures and videos were generated in Google Flow, the narration is a text-to-speech voice with word timestamps, and the captions appear word by word from those timestamps. The final render was made with ffmpeg. The line behind it: script, Flow pictures and videos, narration with word timing, captions and an ffmpeg render.

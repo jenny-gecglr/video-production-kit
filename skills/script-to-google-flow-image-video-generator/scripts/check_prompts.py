@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Check a prompt file against its script before any credit is spent.
+"""Check a prompt file, and its script if there is one, before any credit is spent.
 
 usage:
+  python check_prompts.py --prompts prompts.txt [--audio-seconds 62.4]
   python check_prompts.py --script script.txt --prompts prompts.txt --map map.tsv
                           [--srt subtitles.srt] [--audio-seconds 62.4]
   python check_prompts.py --selftest
 
 prompts.txt : blocks "NNN | IMAGE|VIDEO | mm:ss.s-mm:ss.s | 6.0 s" followed by one paragraph
 map.tsv     : NNN <TAB> the exact script words spoken during that scene
-Exit code 0 = clean, 1 = problems found, 2 = a file could not be read.
+Without --script and --map only the labels and times are checked.
+Exit code 0 = clean, 1 = problems found, 2 = wrong options or a file could not be read.
 """
 import argparse
 import re
@@ -18,6 +20,10 @@ LABEL = re.compile(
     r"^(\d{3,}) \| (IMAGE|VIDEO) \| (\d+:\d\d(?:\.\d+)?)\s*[-\u2013]\s*(\d+:\d\d(?:\.\d+)?)"
     r" \| (\d+(?:\.\d+)?) ?s\s*$"
 )
+# anything that looks like a label, so a badly written one is reported and not skipped
+LABEL_LIKE = re.compile(
+    r"^\W*\d{3,}\s*\||^\W*\d+\W*\|.*\|.*\||\|\s*(?:IMAGE|VIDEO)\s*\|"
+    r"|\d[:]\d\d\S*\s*[-\u2013]\s*\d+[:]\d\d\S*\s*\|", re.I)
 CUE = re.compile(r"(\d+):(\d\d):(\d\d)[,.](\d+)\s*-->\s*(\d+):(\d\d):(\d\d)[,.](\d+)")
 TOL = 0.15          # seconds, for label arithmetic
 SYNC_TOL = 1.5      # seconds, scene start against the subtitle time of its first word
@@ -36,14 +42,14 @@ def parse_prompts(text):
     scenes, problems = [], []
     lines = text.splitlines()
     for i, line in enumerate(lines):
-        if not re.match(r"^\d{3,}\s*\|", line):
+        if not LABEL_LIKE.search(line):
             continue
         m = LABEL.match(line.strip())
         if not m:
             problems.append("bad label: " + line.strip())
             continue
         body = lines[i + 1].strip() if i + 1 < len(lines) else ""
-        if not body or re.match(r"^\d{3,}\s*\|", body):
+        if not body or LABEL_LIKE.search(body):
             problems.append(m[1] + ": no prompt paragraph under the label")
         scenes.append(dict(n=m[1], kind=m[2], start=seconds(m[3]), end=seconds(m[4]), dur=float(m[5])))
     return scenes, problems
@@ -64,11 +70,12 @@ def srt_word_times(text):
 
 
 def check(script, prompts, mapping, srt=None, audio=None):
+    """script and mapping are both None when there is no script to compare with."""
     scenes, problems = parse_prompts(prompts)
     if not scenes:
         return problems + ["no prompts found"]
     rows = {}
-    for line in mapping.splitlines():
+    for line in (mapping or "").splitlines():
         if line.strip():
             n, _, sentence = line.partition("\t")
             if n.strip() in rows:
@@ -86,14 +93,16 @@ def check(script, prompts, mapping, srt=None, audio=None):
                             % (s["n"], s["start"], clock))
         clock = s["end"]
         if s["kind"] == "VIDEO" and not (3 - TOL <= s["dur"] <= 15 + TOL):
-            problems.append("%s: a video clip must be 3 to 15 s" % s["n"])
-        if not rows.get(s["n"]):
+            problems.append("%s: a video must be 3 to 15 s" % s["n"])
+        if script is not None and not rows.get(s["n"]):
             problems.append(s["n"] + ": no script words in the map")
     for n in sorted(set(rows) - {s["n"] for s in scenes}):
         problems.append(n + ": in the map but not in the prompt file")
     if audio is not None and abs(clock - audio) > 1.0:
-        problems.append("scenes end at %.1f s but the narration is %.1f s" % (clock, audio))
+        problems.append("scenes end at %.1f s but the audio is %.1f s" % (clock, audio))
 
+    if script is None:
+        return problems
     want = words(script)
     got = [w for s in scenes for w in rows.get(s["n"], [])]
     if want != got:
@@ -137,7 +146,14 @@ def selftest():
         ("late narration", check(script, prompts, mapping, srt.replace("00:00:00,000", "00:00:02,000")), None),
         ("empty subtitles", check(script, prompts, mapping, ""), "no subtitles found"),
         ("silent end scene", check(script, prompts + "\n003 | IMAGE | 00:07.0-00:09.0 | 2.0 s\nDark.\n", mapping, srt), "no script words"),
-        ("audio length", check(script, prompts, mapping, audio=30.0), "narration is"),
+        ("audio length", check(script, prompts, mapping, audio=30.0), "audio is"),
+        ("no script", check(None, prompts, None, audio=7.0), None),
+        ("no script, short number", check(None, prompts + "\n03 | IMAGE | 00:07.0-00:09.0 | 2.0 s\nDark.\n", None), "bad label"),
+        ("no script, missing type", check(None, prompts + "\n003 | 00:07.0-00:09.0 | 2.0 s\nDark.\n", None), "bad label"),
+        ("no script, list mark", check(None, prompts + "\n- 003 | IMAGE | 00:07.0-00:09.0 | 2.0 s\nDark.\n", None), "bad label"),
+        ("no script, gap", check(None, prompts.replace("00:03.0-00:07.0", "00:04.0-00:08.0"), None), "gap or overlap"),
+        ("no script, audio length", check(None, prompts, None, audio=30.0), "audio is"),
+        ("no script, no paragraph", check(None, prompts.replace("A clock.\n", ""), None), "no prompt paragraph"),
     ]
     bad = [name for name, out, want in cases
            if (out != [] if want is None else not any(want in p for p in out))]
@@ -148,7 +164,7 @@ def selftest():
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    ap = argparse.ArgumentParser(description="Check a prompt file against its script.")
+    ap = argparse.ArgumentParser(description="Check a prompt file, and its script if there is one.")
     ap.add_argument("--script")
     ap.add_argument("--prompts")
     ap.add_argument("--map")
@@ -158,15 +174,24 @@ def main():
     a = ap.parse_args()
     if a.selftest:
         return selftest()
-    if not (a.script and a.prompts and a.map):
-        ap.error("--script, --prompts and --map are required")
+    if not a.prompts:
+        ap.error("--prompts is required")
+    if bool(a.script) != bool(a.map):
+        ap.error("--script and --map go together: give both, or neither if there is no script")
+    if a.srt and not a.script:
+        ap.error("--srt needs --script and --map")
     try:
-        read = lambda p: open(p, encoding="utf-8-sig").read()
-        out = check(read(a.script), read(a.prompts), read(a.map), read(a.srt) if a.srt else None, a.audio_seconds)
+        read = lambda p: open(p, encoding="utf-8-sig").read() if p else None
+        out = check(read(a.script), read(a.prompts), read(a.map), read(a.srt), a.audio_seconds)
     except (OSError, UnicodeDecodeError) as e:
         print("cannot read: %s" % e)
         return 2
-    print("\n".join(out) if out else "clean")
+    if out:
+        print("\n".join(out))
+    elif a.script:
+        print("clean")
+    else:
+        print("clean (%d scenes, labels and times only, no script to compare)" % len(parse_prompts(read(a.prompts))[0]))
     return 1 if out else 0
 
 

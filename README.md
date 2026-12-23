@@ -6,11 +6,11 @@
 
 *Collection of Claude Code skills: six production skills with a Python CLI and a self-test, and a Google Flow skill that works in your own Chrome*
 
-A narrated video made with AI tools goes from a script to pictures and clips, narration, a render and captions. A few of these steps are expensive when one thing goes wrong: Flow credits, paid narration, a long final render, render files deleted too early. Each skill takes one part of that line, checks its own result with code where the result can be measured, and leaves the costly or final decision to you.
+A narrated video made with AI tools goes from a script to pictures and videos, narration, a render and captions. A few of these steps are expensive when one thing goes wrong: Flow credits, paid narration, a long final render, render files deleted too early. Each skill takes one part of that line, checks its own result with code where the result can be measured, and leaves the costly or final decision to you.
 
 ## Example: excerpts of finished videos
 
-Eight short 1080p excerpts with sound from finished English videos made with this kind of line (script, Google Flow pictures and clips, narration with word timing, word-by-word captions, ffmpeg render); each one plays right here.
+Eight short 1080p excerpts with sound from finished English videos made with this kind of line (script, Google Flow pictures and videos, narration with word timing, word-by-word captions, ffmpeg render); each one plays right here.
 
 **Gravity explainer** (flat vector illustration style, 19:46 in full)
 
@@ -70,7 +70,7 @@ This one was made separately, not with the skills in this kit. I gave Claude a s
 
 | Skill | What it does | Needs |
 |---|---|---|
-| [script-to-google-flow-image-video-generator](skills/script-to-google-flow-image-video-generator/) | Turns your script into numbered images and clips in Google Flow: you pick from 48 styles and approve a sentence to scene table, and a Python check compares the prompts with the script. A ready prompt file works too. Quotes the credit price and waits for your yes, then checks for gaps and makes a storyboard and a rough cut | Python 3, ffmpeg, browser automation such as Claude in Chrome, a Google Flow account signed in through Chrome; a cloud GPU notebook for 4K images recommended |
+| [script-to-google-flow-image-video-generator](skills/script-to-google-flow-image-video-generator/) | Turns a script, an idea or your own prompts into numbered images and videos in Google Flow. Script and style are optional: pick one of 48 styles or just continue, then approve the scene table. A Python check looks at the prompts, and with a script it compares every word. You can also change a single scene later. Quotes the credit price and waits for your yes, then checks for gaps and makes a storyboard and a rough cut | Python 3, ffmpeg, browser automation such as Claude in Chrome, a Google Flow account signed in through Chrome; a cloud GPU notebook for 4K images recommended |
 | [gated-video-production-pipeline](skills/gated-video-production-pipeline/) | Lets a step start only after your own approval sentence is in a decision log; the yes for a paid step works once | Python 3 |
 | [voiceover-with-word-timing](skills/voiceover-with-word-timing/) | Narrates a script with word timestamps and shows the price first | Python 3, ffmpeg, an Inworld key for real voice |
 | [scene-list-to-video](skills/scene-list-to-video/) | Renders a video from a JSON list of scenes, re-rendering only what changed | Python 3, ffmpeg |
@@ -142,7 +142,7 @@ GO: research may start
 
 Each skill works on its own. You do not need the others to use one.
 
-Nothing in the kit is compulsory, and the order below is the full line, not a rule. Start at any step: if you already have a script, begin at the first box; if you have your own pictures and clips, skip Flow. The approval steps of gated-video-production-pipeline are a list you write yourself in `steps.json`, so you can shorten it to the steps you use.
+Nothing in the kit is compulsory, and the order below is the full line, not a rule. Start at any step: if you already have a script, begin at the first box; if you have your own pictures and videos, skip Flow. The approval steps of gated-video-production-pipeline are a list you write yourself in `steps.json`, so you can shorten it to the steps you use.
 
 How the kit runs when all seven skills are used on one video, from a script to the finished file. For the six production skills, each tool box names the script that does the work.
 
@@ -150,9 +150,9 @@ How the kit runs when all seven skills are used on one video, from a script to t
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#4D1C2C","primaryTextColor":"#C7B3A3","primaryBorderColor":"#A3787B","lineColor":"#A3787B","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#4D1C2C","secondaryColor":"#4D1C2C","tertiaryColor":"#1D0C15","clusterBkg":"#1D0C15","clusterBorder":"#A3787B","titleColor":"#C7B3A3"},"flowchart":{"nodeSpacing":25,"rankSpacing":25,"padding":8,"wrappingWidth":300}}}%%
 flowchart TD
     I1["Script text"]
-    FL["Google Flow images and clips, numbered, credit price shown first. From a script: you approve the sentence to scene table, then check_prompts.py checks the prompts. A ready prompt file skips that part"]
+    FL["Google Flow images and videos, numbered, credit price shown first. From a script or an idea: you approve the scene table, then check_prompts.py checks the prompts. A ready prompt file skips that part"]
     H1["Human approval: your yes before any credit is spent"]
-    I2["Numbered pictures and clips from Flow, or your own pictures"]
+    I2["Numbered pictures and videos from Flow, or your own pictures"]
     ORC["Claude Code assistant follows each SKILL.md, runs the scripts and passes files on. The tools do not call each other"]
     GATE["approvals.py can-start reads steps.json and decisions.md. GO only when every earlier step has the user's phrase and a paid step has its own unused yes. A paid yes works once"]
     T1["tts.py without --run: chunks and price estimate, nothing sent"]
